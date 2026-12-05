@@ -1,0 +1,129 @@
+<!doctype html>
+<!--
+  동아 디자인 v2 수업 화면 틀 (references/lesson.md)
+  모든 수업 콘텐츠는 이 틀에서 시작한다. 상단바, 설정 버튼, 설정판, 로고 열림은 이 파일 그대로 쓰고 고치지 않는다.
+  바꾸는 곳은 세 군데뿐이다.
+    1. <title>과 .dc-topbar-title 의 제목
+    2. .dc-levels 안의 학교급 묶음 (학교급마다 <p class="dc-level"> 하나. 단원을 모르면 그 <span>을 빼고 지어 넣지 않는다)
+    3. <main class="dc-stage"> 안의 카드들 (references/lesson.md 3~6번)
+  만들기:
+    - <style> 맨 위에 assets/tokens.css 내용을, 그 아래 assets/logo/logo-open.snippet.html 의 <style> 내용을 붙인다.
+    - .dc-intro 안의 <svg class="dc-logo"> 자리에 logo-open.snippet.html 의 <svg>를 붙인다(class="dc-logo", is-open 없이).
+    - 글꼴은 assets/fonts/ 를 제출 폴더 assets/fonts/ 로 복사한다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- 통신 차단 울타리(CSP): 이 화면 안의 어떤 코드도 외부와 주고받지 못하게 한다. 지우거나 넓히지 않는다.
+     파일을 불러오는 기능(fetch)은 쓰지 않는다. 3D 모델도 JS 안에 넣는다 (references/libraries.md) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>콘텐츠 제목</title>
+<style>
+/* (1) assets/tokens.css 내용을 여기에 그대로 붙인다 */
+/* (2) assets/logo/logo-open.snippet.html 의 <style> 내용을 여기에 붙인다 */
+/* (3) 이 콘텐츠만의 규칙: 모두 .dc-content .dc-클래스 형태. 색, 크기 값을 직접 쓰지 않고 토큰만 쓴다 */
+</style>
+</head>
+<body style="margin:0">
+<div class="dc-content dc-lesson" id="app" data-board="off" data-dc-panel="right" data-dc-topbar="show">
+
+  <header class="dc-topbar">
+    <h1 class="dc-topbar-title">콘텐츠 제목</h1>
+    <div class="dc-levels">
+      <p class="dc-level"><b>중학교</b><span>사회 ①</span><span>Ⅱ. 단원 이름</span></p>
+      <!-- 고등학교에도 쓰는 콘텐츠면 한 줄 더: <p class="dc-level"><b>고등학교</b><span>통합사회</span><span>Ⅱ. 단원 이름</span></p> -->
+    </div>
+    <!-- 콘텐츠 전체에 걸린 행동(처음부터 등)이 있으면 여기에 회색 외곽선 버튼으로:
+    <div class="dc-topbar-extra"><button type="button" class="dc-btn dc-btn--line dc-btn--s">처음부터</button></div> -->
+    <button type="button" class="dc-btn dc-btn--line dc-btn--s dc-topbar-show">제목 보기</button>
+    <button type="button" class="dc-gear" aria-label="화면 설정" aria-expanded="false" aria-controls="dc-sheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div class="dc-sheet" id="dc-sheet" role="dialog" aria-label="화면 설정" hidden>
+      <div><p>화면 크기</p><div class="dc-seg" data-dc-key="data-board"><button type="button" data-value="on">전자칠판</button><button type="button" data-value="off">태블릿</button></div></div>
+      <div><p>밝기</p><div class="dc-seg" data-dc-key="data-theme"><button type="button" data-value="light">밝게</button><button type="button" data-value="dark">어둡게</button></div></div>
+      <div data-dc-needs-panel><p>패널 위치</p><div class="dc-seg" data-dc-key="data-dc-panel"><button type="button" data-value="left">왼쪽</button><button type="button" data-value="right">오른쪽</button></div></div>
+      <div><p>상단바</p><div class="dc-seg" data-dc-key="data-dc-topbar"><button type="button" data-value="show">보이기</button><button type="button" data-value="hide">숨기기</button></div></div>
+    </div>
+  </header>
+
+  <main class="dc-stage">
+    <!-- 카드들 (references/lesson.md). 예: 자료 카드 하나 + 오른쪽 .dc-side(수치 칸, 문제 패널) -->
+  </main>
+
+  <div class="dc-intro" aria-hidden="true">
+    <div class="dc-intro-in">
+      <svg class="dc-logo" viewBox="42 38 475.5 220" role="img" aria-label="동아출판"><!-- logo-open.snippet.html 의 <g> 세 개 --></svg>
+      <p class="dc-intro-title"></p>
+      <!-- 학교급 묶음은 JS가 상단바에서 복사한다 -->
+    </div>
+  </div>
+</div>
+
+<script>
+/* 수업 화면 틀 JS: 고치지 않고 그대로 쓴다. 콘텐츠 JS는 이 아래 따로 쓴다.
+   콘텐츠가 들을 수 있는 신호(root에서):
+     'dc:layout'     화면 크기, 밝기, 패널, 상단바가 바뀌었을 때 (그래프를 다시 그린다)
+     'dc:intro-done' 로고 열림이 끝났을 때 (처음부터 뜨는 대화상자는 이때 연다) */
+(function () {
+  var root = document.getElementById('app');
+  var topbar = root.querySelector('.dc-topbar');
+  var gear = root.querySelector('.dc-gear');
+  var sheet = root.querySelector('.dc-sheet');
+  var intro = root.querySelector('.dc-intro');
+
+  /* 처음 값: 큰 화면(1600 x 900 이상)이면 전자칠판, 밝기는 기기 설정. 고른 값은 저장하지 않는다 */
+  if (!root.hasAttribute('data-theme')) root.setAttribute('data-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (matchMedia('(min-width: 1600px) and (min-height: 900px)').matches) root.setAttribute('data-board', 'on');
+  /* 옆 패널이 없는 화면이면 "패널 위치"를 빼 둔다 */
+  if (!root.querySelector('.dc-stage > .dc-side, .dc-stage > .dc-panel')) {
+    var row = sheet.querySelector('[data-dc-needs-panel]'); if (row) row.remove();
+  }
+
+  function sync() {
+    sheet.querySelectorAll('.dc-seg').forEach(function (g) {
+      var v = root.getAttribute(g.getAttribute('data-dc-key'));
+      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === v)); });
+    });
+  }
+  function changed() { sync(); root.dispatchEvent(new CustomEvent('dc:layout')); }
+  function closeSheet(back) { if (sheet.hidden) return; sheet.hidden = true; gear.setAttribute('aria-expanded', 'false'); if (back) gear.focus(); }
+  sync();
+
+  gear.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = sheet.hidden; sheet.hidden = !open; gear.setAttribute('aria-expanded', String(open));
+    if (open) { var first = sheet.querySelector('button[aria-pressed="true"]'); if (first) first.focus(); }
+  });
+  sheet.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var b = e.target.closest('button[data-value]'); if (!b) return;
+    root.setAttribute(b.parentElement.getAttribute('data-dc-key'), b.getAttribute('data-value'));
+    changed();
+  });
+  root.addEventListener('click', function (e) { if (!sheet.contains(e.target) && e.target !== gear) closeSheet(false); });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(true); });
+  root.querySelector('.dc-topbar-show').addEventListener('click', function () { root.setAttribute('data-dc-topbar', 'show'); changed(); });
+
+  /* 로고 열림: 제목과 학교급을 상단바에서 복사하고, 무거운 자료(3D, 그림)까지 다 불러온 뒤 시작한다 */
+  intro.querySelector('.dc-intro-title').textContent = topbar.querySelector('.dc-topbar-title').textContent;
+  intro.querySelector('.dc-intro-in').appendChild(topbar.querySelector('.dc-levels').cloneNode(true));
+  var logo = intro.querySelector('.dc-logo');
+  var started = false;
+  function play() {
+    if (started) return; started = true;
+    logo.classList.add('is-open'); intro.classList.add('is-playing');
+    setTimeout(function () {
+      intro.classList.add('is-done');
+      root.dispatchEvent(new CustomEvent('dc:intro-done'));
+      root.querySelectorAll('dialog[data-dc-open-after-intro]').forEach(function (d) { if (!d.open) d.showModal(); });
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 2800);
+  }
+  if (document.readyState === 'complete') play(); else window.addEventListener('load', play);
+  setTimeout(play, 8000);   /* 불러오기가 늦어도 8초 뒤에는 연다 */
+})();
+</script>
+</body>
+</html>

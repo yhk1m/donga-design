@@ -10,6 +10,20 @@ Claude Code나 Codex가 동아출판 자료의 화면을 만들 때 쓰는 프�
 
 위 그림은 학생용 기후 그래프 퀴즈에 이 스킬을 적용한 예시입니다. 왼쪽부터 시작 화면(라이트, 다크), 문제 고르기, 정답 확인(다크) 화면입니다. 로고는 CI 그대로이고, 버튼과 선택 표시는 CI에서 뽑은 청록(A안)입니다.
 
+## 2026년 12월 v2: 같은 수업 화면 틀
+
+![v2 수업 화면 예시: 전자칠판(라이트)에서 정답 확인 뒤, 태블릿(다크)에서 설정판을 연 모습](examples/climate-lesson.png)
+
+v2부터 모든 수업 콘텐츠가 같은 틀에서 시작합니다. 선생님마다, 콘텐츠마다 버튼과 머리 막대가 달라지지 않게 하기 위해서입니다.
+
+- **수업 화면 틀** (`assets/lesson-shell.html`): 흰 상단바(큰 제목, 학교급·과목·단원 묶음), 상단바 끝 설정 버튼, 작은 로고가 열린 뒤 큰 제목이 뜨는 열림 화면.
+- **설정판**: 전자칠판/태블릿, 밝게/어둡게, 패널 왼쪽/오른쪽, 상단바 보이기/숨기기.
+- **역할별 세 색**: 초록(기본, 주요 버튼과 선택), 파랑(힌트 같은 보조 행동), 와인(핵심 개념 강조). 두클래스 공식 단계색입니다.
+- **누르는 것과 읽는 것을 다르게**: 선지는 흰 면 + 테두리 + 번호, 주요 버튼은 늘 초록, 정보는 선만, 정답이 되는 수치는 자물쇠로 잠갔다가 정답 확인 뒤에 엽니다.
+- **자료 비율 지키기, 바꿔 보는 자료의 눈금 고정, 2단계까지의 단계 버튼, 같은 모양의 선택 위치 표시.**
+- 새 문서: `references/lesson.md`(수업 화면 규칙), `retrofit.md`(이미 만든 콘텐츠에 적용), `content-rules.md`(사회과 내용 규칙 초안), `libraries.md`(외부 JS 승인 목록).
+- 예시에 맞는 화면 유형이 없으면 부품만 조합해 만들고 "새 유형"이라고 알립니다. 선생님이 자주 쓰는 활동은 작업 폴더의 `donga-my-patterns/`에 적어 두면 먼저 읽습니다. 스킬을 업데이트해도 지워지지 않습니다.
+
 ## 2026년 11월 수정: 콘텐츠 색과 전자칠판 글자
 
 동아출판에서 선생님들 의견을 모아 두 가지를 요청했습니다.
@@ -109,7 +123,8 @@ codex plugin add donga-design@donga-design
 /donga-design 단원 마무리 퀴즈 10문제, 교실 화면용
 /donga-design 교사용 채점 관리 화면, 촘촘하게
 /donga-design 이 프로그램에 동아 디자인 적용해 줘
-/donga-design 인구 피라미드 활동, 남색 조합(B안)으로, 칠판 모드 넣어서
+/donga-design 인구 피라미드 활동, 중학교 사회 ② Ⅲ단원
+/donga-design 기후대를 고르면 그 안의 기후를 고르는 단계 버튼 활동
 ```
 
 두클래스에 올리지 않는 독립 웹앱(React, 서버가 있는 앱)을 만들 때는 요청에 그렇게 적어 주세요. 실행 방식만 그에 맞추고, 보안과 접근성 규칙은 그대로 지킵니다.
@@ -132,7 +147,11 @@ node skills/donga-design/scripts/check.mjs 제출폴더/index.html
 ```
 skills/donga-design/
   SKILL.md                   시작 절차, 원칙, 핵심 규칙, 금지 목록, 점검표
-  references/brand.md        CI 색, 콘텐츠 색 조합 3안, 로고, 열림 애니메이션
+  references/lesson.md       v2 수업 화면 (틀, 상단바, 설정, 카드, 자료, 버튼, 단계 버튼)
+  references/retrofit.md     이미 만든 콘텐츠에 적용하는 절차
+  references/content-rules.md  사회과 내용 규칙 (초안)
+  references/libraries.md    외부 JS 라이브러리 승인 목록과 요청 절차
+  references/brand.md        CI 색, 역할별 세 색, 로고, 열림 애니메이션
   references/board.md        칠판 모드 (전자칠판 글자 크기, 그래프)
   references/douclass.md     구조, 보안, 저장, 접근성, 제출 점검
   references/tablet.md       태블릿 세로, 가로 배치와 터치
@@ -142,12 +161,16 @@ skills/donga-design/
   references/writing.md      화면 문구 규칙
   references/components.md   부품 짜기
   references/fonts.md        서체, 칠판 모드 서체와 라이선스
-  assets/tokens.css          .dc-content 래퍼용 CSS, 색 조합 3안, 칠판 모드
+  assets/tokens.css          .dc-content 래퍼용 CSS, 역할별 색, 칠판 모드, v2 수업 화면 부품
+  assets/lesson-shell.html   v2 수업 화면 시작 틀
   assets/fonts/              Pretendard 4종과 라이선스
   assets/logo/               CI SVG(라이트, 다크), 열림 로고 조각, 시간별 그림
   assets/examples/           적용 예시 코드와 그림
   scripts/rules-check.mjs    구조, 보안 자동 점검
   scripts/check.mjs          화면 자동 점검
+  scripts/lib-embed.mjs      승인 라이브러리 넣기
+  scripts/lib-check.mjs      라이브러리 점검과 승인 (공식 원본, 취약점, 위험 기능)
+  assets/vendor/             승인 라이브러리 (three.js 0.187.0)
 docs/
   color-font-proposal-2026-11.pdf   2026년 11월 색과 글자 수정안 보고 자료 (A4 4쪽)
 ```

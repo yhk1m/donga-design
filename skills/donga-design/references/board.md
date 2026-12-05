@@ -25,29 +25,15 @@
 
 ## 3. 켜는 법
 
-래퍼에 `data-board="on"`을 주면 `assets/tokens.css`의 칠판 모드 값이 적용된다.
+**v2 수업 콘텐츠:** 수업 화면 틀(`assets/lesson-shell.html`)의 설정판 "화면 크기: 전자칠판 / 태블릿"이 래퍼의 `data-board="on|off"`를 바꾼다. 따로 버튼을 만들지 않는다.
 
-```html
-<div class="dc-content" id="app">
-  ...
-  <button class="btn-board" type="button" aria-pressed="false">칠판 모드</button>
-</div>
-```
-```js
-var boardBtn = root.querySelector('.btn-board');
-boardBtn.addEventListener('click', function () {
-  var on = root.getAttribute('data-board') !== 'on';
-  if (on) { root.setAttribute('data-board', 'on'); } else { root.removeAttribute('data-board'); }
-  boardBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  redrawCharts();   // 그래프는 다시 그린다 (아래 4번)
-});
-```
+- 처음 값: 화면이 1600 x 900 이상이면 전자칠판, 아니면 태블릿. 교사가 설정판에서 바꾼다.
+- 고른 값은 저장하지 않는다(두클래스 저장 규칙).
+- 바뀌면 틀이 `dc:layout` 신호를 보낸다. 그래프는 이 신호를 받아 다시 그린다(아래 4번).
+- 다크 모드, 밀도 다이얼과 함께 쓸 수 있다. 전자칠판을 켜면 촘촘 다이얼보다 칠판 값이 앞선다.
+- 원본이 px 고정인 콘텐츠에 적용할 때는 `references/retrofit.md` 7번(화면 전체를 고르게 키우기).
 
-- 교사가 화면 위 버튼으로 켜고 끈다. 자동으로 켜지 않는다(큰 모니터를 쓰는 교사 PC와 칠판을 화면 크기로 가려낼 수 없다).
-- 버튼은 머리 막대 오른쪽이나 화면 설정 메뉴에 둔다. 라벨은 "칠판 모드", 꺼진 상태는 회색 바탕 버튼, 켠 상태는 `aria-pressed="true"`와 연한 주색 바탕(`--accent-weak`)으로 보여 준다. 채운 주색 버튼으로 만들지 않는다(그 화면의 주요 버튼 몫을 뺏지 않는다).
-- 고른 값은 저장하지 않는다(두클래스 저장 규칙). 다시 열면 꺼진 상태로 시작한다.
-- 다크 모드, 색 조합, 밀도 다이얼과 함께 쓸 수 있다. 칠판 모드를 켜면 촘촘 다이얼보다 칠판 값이 앞선다.
-- 휴대폰과 태블릿 화면에서는 버튼을 숨겨도 된다(`min-width: 1024px`일 때만 보이기).
+**(v1) 틀 없이 만든 화면:** 머리 막대 오른쪽에 "칠판 모드" 버튼(`aria-pressed`, 켠 상태는 `--accent-weak` 바탕)을 두고 래퍼의 `data-board="on"`을 켜고 끈다. 채운 주색 버튼으로 만들지 않는다.
 
 ## 4. 그래프와 그림
 
