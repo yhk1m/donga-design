@@ -160,7 +160,7 @@
         if (!/dark/.test(cs.colorScheme) && (cs.scrollbarColor === 'auto' || !cs.scrollbarColor)) add('오류', '스크롤바', el, '다크 모드인데 스크롤바가 밝은 기본 모양');
       }
       const metaDark = /dark/.test((doc.querySelector('meta[name="color-scheme"]') || {}).content || '');
-      if (!metaDark && !/dark/.test(rootCs.colorScheme) && (rootCs.scrollbarColor === 'auto' || !rootCs.scrollbarColor)) add('오류', '스크롤바', null, '다크 모드인데 화면 스크롤바가 밝은 기본 모양 (:root에 color-scheme: dark 필요)');
+      if (!metaDark && !/dark/.test(rootCs.colorScheme) && (rootCs.scrollbarColor === 'auto' || !rootCs.scrollbarColor)) add('오류', '스크롤바', null, '다크 모드인데 화면 스크롤바가 밝은 기본 모양 (<head>에 <meta name="color-scheme" content="light dark"> 필요)');
     }
     // 8. 가로 넘침: 문서 폭과, 화면 밖으로 나간 요소 (references/responsive.md 2절)
     const sw = doc.documentElement.scrollWidth;
@@ -187,6 +187,50 @@
         else add('확인', '가로 넘침', el, `화면 밖으로 ${how} 나갔는데 html이나 body의 overflow-x로 가려 둠 (원인을 고칠 것)`);
       }
       if (sw > width + 1 && !culprits.length) add('오류', '가로 넘침', null, `문서 폭 ${sw}px가 화면 폭 ${width}px보다 넓음`);
+    }
+    // 11. 글자 위계 (references/patterns.md "글자 위계"). 대화상자, 부품(data-dc-part 등) 안 글자는 뺀다.
+    //     위계가 뒤바뀐 것은 AI가 스스로 고칠 수 있으므로 오류. 강조 숫자를 어디에 둘지는 의미 판단이라 확인.
+    {
+      const PART = '[data-dc-part], dialog, .dc-table, .dc-pagination, .dc-dots, .dc-btn, .dc-choice, .dc-tooltip, .dc-field, ' +
+        'svg, button, select, input, textarea, label, nav, [role=button], [role=tab], [role=radio], [role=switch], [aria-hidden="true"]';
+      const HEAD = 'h1, h2, h3, .dc-h1, .dc-h2, .dc-h3';
+      const levelOf = el => { for (const n of [1, 2, 3]) if (el.classList.contains('dc-h' + n)) return n; const m = /^H([1-3])$/.exec(el.tagName); return m ? +m[1] : 0; };
+      const items = [];
+      for (const el of all) {
+        if (!visible(el, win) || el.closest(PART)) continue;
+        const text = textOf(el);
+        if (!text) continue;
+        const cs = win.getComputedStyle(el);
+        const head = el.closest(HEAD);
+        items.push({ el, text, size: Math.round(parseFloat(cs.fontSize) * 10) / 10, weight: parseInt(cs.fontWeight, 10) || 400,
+          level: head ? levelOf(head) : 0, figure: !!el.closest('.dc-figure') });
+      }
+      // ① 제목 단계: 위 단계의 가장 작은 제목이 아래 단계의 가장 큰 제목보다 커야 한다
+      const byLevel = {};
+      for (const it of items) if (it.level) (byLevel[it.level] = byLevel[it.level] || []).push(it);
+      const lv = Object.keys(byLevel).map(Number).sort();
+      for (let i = 0; i < lv.length; i++) for (let j = i + 1; j < lv.length; j++) {
+        const hiMin = byLevel[lv[i]].reduce((a, b) => (b.size < a.size ? b : a));
+        const loMax = byLevel[lv[j]].reduce((a, b) => (b.size > a.size ? b : a));
+        if (hiMin.size <= loMax.size) add('오류', '글자 위계', loMax.el, `${lv[j]}단계 제목 "${loMax.text.slice(0, 12)}" ${loMax.size}px가 ${lv[i]}단계 제목 "${hiMin.text.slice(0, 12)}" ${hiMin.size}px보다 작지 않음 (dc-h${lv[i]}, dc-h${lv[j]} 역할 클래스를 쓰거나 크기를 줄일 것)`);
+      }
+      // ② 가장 큰 글자는 제목이나 강조 숫자여야 한다
+      const top = items.reduce((a, b) => (!a || b.size > a.size ? b : a), null);
+      if (top && !top.level && !top.figure) {
+        const maxHead = Math.max(0, ...items.filter(x => x.level).map(x => x.size));
+        if (top.size > maxHead) add('오류', '글자 위계', top.el, `가장 큰 글자 "${top.text.slice(0, 12)}" ${top.size}px가 제목이나 강조 숫자가 아님 (제목이면 dc-h1~3, 숫자면 dc-figure, 부품 안이면 data-dc-part)`);
+      }
+      // ③ 굵은 글씨는 제목과 강조 값에만: 본문 글자 중 600 이상이 40%를 넘으면 오류
+      const plain = items.filter(x => !x.level && !x.figure);
+      const chars = plain.reduce((n, x) => n + x.text.length, 0);
+      const boldChars = plain.filter(x => x.weight >= 600).reduce((n, x) => n + x.text.length, 0);
+      if (chars >= 20 && boldChars / chars > 0.4) add('오류', '글자 위계', null, `제목이 아닌 글자 중 굵은 글씨가 ${Math.round(boldChars / chars * 100)}% (40% 이하. 보조 글, 캡션은 Regular, 굵게는 강조할 값에만)`);
+      // ④ 글자 크기 단계: 역할 수(7가지) 이하
+      const sizes = [...new Set(items.map(x => x.size))];
+      if (sizes.length > 7) add('오류', '글자 위계', null, `글자 크기가 ${sizes.length}가지 (${sizes.sort((a, b) => b - a).join(', ')}px). 역할 클래스(7가지)로 줄일 것`);
+      // ⑤ 강조 숫자는 한 묶음만 (어느 숫자가 핵심인지는 의미 판단이라 확인)
+      const groups = new Set([...doc.querySelectorAll('.dc-figure')].filter(e => visible(e, win) && !e.closest(PART)).map(e => e.closest('.dc-figure-group') || e.parentElement));
+      if (groups.size > 1) add('확인', '글자 위계', null, `강조 숫자(dc-figure) 묶음이 ${groups.size}곳. 화면의 핵심 숫자 한 묶음만 남기고 나머지는 dc-body나 dc-h3로`);
     }
     // 10. 휴대폰과 태블릿 (references/responsive.md)
     const vp = doc.querySelector('meta[name="viewport"]');

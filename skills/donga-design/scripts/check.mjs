@@ -66,6 +66,13 @@ function one(i) {
   const w = widths[i], h = w < 744 ? 844 : w < 1024 ? 1180 : w <= 1200 ? 820 : 900;
   f.style.cssText = 'border:0;height:' + h + 'px;width:' + w + 'px';
   f.onload = () => {
+    // 점검 준비: 로고 열림 화면을 끝내고, 전환 효과를 멈춘다(화면 밖 iframe은 전환이 멈춰 옛 색이 남는다)
+    try {
+      const d = f.contentDocument, st = d.createElement('style');
+      st.textContent = '.dc-content *, .dc-content *::before, .dc-content *::after { transition: none !important; }';
+      d.head.appendChild(st);
+      d.querySelectorAll('.dc-intro').forEach(n => n.classList.add('is-done'));
+    } catch (e) {}
     try { if (mode === 'dark') { const d = f.contentDocument; d.documentElement.setAttribute('data-theme', 'dark'); d.querySelectorAll('.dc-content').forEach(n => n.setAttribute('data-theme', 'dark')); } } catch (e) {}
     setTimeout(() => {
       try { results.push(...window.__dongaCheck(f.contentDocument, mode, widths[i])); }

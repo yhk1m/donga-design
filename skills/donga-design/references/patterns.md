@@ -33,16 +33,50 @@
 - 카드 안 목록 줄 사이에는 선 대신 여백.
 - 같은 크기 카드를 격자로 늘어놓는 것은 사진이나 상품처럼 같은 종류일 때만.
 
-## 버튼 위계
+## 버튼
 
-| 단계 | 모양 | 쓰는 곳 |
-|---|---|---|
-| 1 채움 | `--accent` 바탕, `--on-accent` 글자 | 화면의 주요 행동 하나 |
-| 2 연한 채움 | `--accent-weak` 바탕, `--accent-text` 글자 | 같이 자주 쓰는 둘째 행동 |
-| 3 회색 | `--fill-subtle` 바탕, `--text-strong` 글자 | 닫기, 나중에, 보조 행동 |
-| 4 글자만 | 바탕 없음, `--text` 글자 | 더 보기, 덜 중요한 링크 |
-| 위험 | `--critical` 바탕 또는 글자 | 삭제처럼 되돌릴 수 없는 행동만 |
+버튼은 `assets/tokens.css`의 `.dc-btn`을 그대로 쓴다. 새로 그리지 않는다. 값은 에듀테크 Design Library(Figma, 2026-11 기준)에서 옮겼고, 두클래스 최소 터치 44px 아래 크기(라이브러리 md 42, sm 38, xs 34, compact 28)는 뺐다.
 
+```html
+<button type="button" class="dc-btn dc-btn--primary">정답 확인하기</button>
+<div class="dc-btn-row">
+  <button type="button" class="dc-btn dc-btn--gray">닫기</button>
+  <button type="button" class="dc-btn dc-btn--primary">저장하기</button>
+</div>
+```
+
+**크기**
+
+| 클래스 | 라이브러리 | 높이 | 글자 | 좌우 여백 | 쓰는 곳 |
+|---|---|---|---|---|---|
+| `dc-btn--l` | xl | 56 | 20 Bold | 24 | 하단 고정 버튼, 대화상자 안 버튼 |
+| (기본) | lg | 48 | 18 SemiBold | 20 | 화면 안 버튼 |
+| `dc-btn--s` | lmd | 44 | 16 SemiBold | 18 | 카드, 목록 줄 안의 작은 버튼 |
+
+- 모서리 8(`--r-control`), 아이콘과 글자 사이 5, 아이콘은 글자보다 2px 안팎 크게(`svg` 크기는 자동).
+- 촘촘 모드는 한 단계씩 낮아지고(기본 44), 칠판 모드는 화면 높이에 맞춰 커진다. 어느 모드에서도 44 아래로 내려가지 않는다.
+- 너비를 채우려면 `dc-btn--block`.
+
+**종류(위계)**
+
+| 단계 | 클래스 | 라이브러리 | 모양 | 쓰는 곳 |
+|---|---|---|---|---|
+| 1 채움 | `dc-btn--primary` | solid-primary | 주색 바탕, 흰 글자(다크는 어두운 글자) | 화면의 주요 행동 하나 |
+| 2 외곽선 | `dc-btn--outline` | outline-primary | 바탕 없음(놓인 면의 색), 주색 테두리와 글자 | 같이 자주 쓰는 둘째 행동 |
+| 3 회색 | `dc-btn--gray` | solid-gray | 회색 바탕 | 닫기, 나중에, 보조 행동 |
+| 3 회색 외곽선 | `dc-btn--line` | outline-gray | 바탕 없음(놓인 면의 색), 회색 테두리 | **대화상자 안의 보조 행동(닫기, 취소)**, 회색 바탕 위나 목록 안의 보조 행동 |
+| 4 글자만 | `dc-btn--text` | 텍스트 버튼 | 바탕 없음 | 더 보기, 덜 중요한 링크 |
+| 위험 | `dc-btn--danger` | (동아 디자인 규칙) | 회색 바탕, 위험색 글자 | 삭제처럼 되돌릴 수 없는 행동 |
+| 위험 채움 | `dc-btn--danger-fill` | (동아 디자인 규칙) | 위험색 바탕 | 삭제 확인 대화상자 안에서만 |
+
+**상태** (모두 CSS에 들어 있다)
+- 마우스 올림: 기본색 + 검정 6%(다크는 흰색 쪽). 누름: 한 단계 더 어둡게, 살짝 줄어듦. 외곽선 버튼은 연한 바탕이 깔린다.
+- 비활성: `disabled` 또는 `aria-disabled="true"`. 회색 바탕에 흐린 글자. 비활성 글자는 대비 기준에서 빠지지만, 왜 못 누르는지 근처에 꼭 적는다.
+- 키보드 초점: 파란 2px 테두리(`--focus`)가 자동으로 보인다.
+
+**나란히, 쌓기**
+- `dc-btn-row`: 간격 10(작은 버튼은 `dc-btn-row--s`로 8). 글자 길이가 달라도 너비가 같다.
+- `dc-btn-stack`: 위아래 간격 10. 주요 행동이 아래.
 - 두 버튼을 나란히 둘 때 주요 행동이 오른쪽(엄지 자리). 닫기, 나중에가 왼쪽.
 - 로딩 중에는 글자 대신 작은 점 3개나 스피너를 넣되 버튼 너비를 그대로 두고, 다시 누르지 못하게 한다. `aria-busy="true"`를 단다.
 - 아이콘만 있는 버튼에는 `aria-label`. 라벨에 "버튼", "스위치", "체크박스", "탭", "켜짐/꺼짐" 같은 부품 이름과 상태를 넣지 않는다(화면 읽기 프로그램이 따로 읽어 준다).
@@ -51,7 +85,7 @@
 
 ## 하단 고정 버튼 (모바일)
 
-- 화면 아래 고정, 좌우 여백 `--page-x`, 높이 `--btn-h`, 채움 버튼 하나가 기본.
+- 화면 아래 고정, 좌우 여백 `--page-x`, 큰 버튼(`dc-btn dc-btn--primary dc-btn--l dc-btn--block`) 하나가 기본.
 - 둘이면 좌우로 나누고 왼쪽은 회색. 셋 이상 두지 않는다.
 - 키보드가 올라오면 키보드 바로 위로 붙인다.
 - 아래 여백은 `max(env(safe-area-inset-bottom), 20px)`. 홈 막대에 가리지 않고, 홈 막대가 없는 기기에서도 바닥에 붙지 않는다.
@@ -63,7 +97,7 @@
 
 - 즉시 주의가 필요하거나 되돌릴 수 없는 행동일 때만 쓴다. 정보 전달은 대화상자 대신 화면 안 문구나 토스트.
 - 제목(무엇이 일어나는지) + 한두 줄 설명(결과, 되돌릴 수 있는지) + 버튼 2개.
-- 버튼: 왼쪽 "닫기"(회색), 오른쪽 결과 라벨("3개 지우기"). "확인/취소" 짝을 쓰지 않는다.
+- 버튼: 왼쪽 "닫기"(회색 외곽선 `dc-btn--line`), 오른쪽 결과 라벨("3개 지우기"). "확인/취소" 짝을 쓰지 않는다. 대화상자 안의 보조 버튼은 회색 칠(`dc-btn--gray`)이 아니라 외곽선이다(에듀테크 Design Library Dialog).
 - 한 번에 하나. 대화상자 위에 대화상자를 띄우지 않는다.
 - 알리기만 할 때는 버튼 하나("알겠어요"), 고르게 할 때만 버튼 두 개.
 - 버튼 라벨이 길어 한 줄에 둘이 안 들어가면 위아래로 쌓고 각각 폭 전체로. 주요 행동이 위.
@@ -71,6 +105,55 @@
 - 바깥(뒤 막)을 누르거나 Esc를 누르면 닫힌다. 닫으면 안 되는 경우(입력 중인 내용이 사라짐)에는 닫지 않고 살짝 흔들어 알린다.
 - 열려 있는 동안 초점은 대화상자 안에서만 돈다. 닫으면 연 버튼으로 초점을 돌려준다.
 - 모바일은 바텀시트로 대신할 수 있다. 시트는 들어오자마자 띄우지 않는다.
+
+**모양** (`tokens.css` 5번, 에듀테크 Design Library Dialog 값)
+
+```html
+<dialog class="dc-dialog dc-dialog--alert" aria-labelledby="del-t">
+  <div class="dc-dialog-head">
+    <h2 class="dc-dialog-title" id="del-t">자료를 지울까요?</h2>
+    <button type="button" class="dc-dialog-close" aria-label="닫기"><svg>…</svg></button>
+  </div>
+  <div class="dc-dialog-body">지운 자료는 되살릴 수 없어요.</div>
+  <div class="dc-dialog-foot dc-btn-row">
+    <button type="button" class="dc-btn dc-btn--line">닫기</button>
+    <button type="button" class="dc-btn dc-btn--danger-fill">3개 지우기</button>
+  </div>
+</dialog>
+```
+- `dialog.showModal()`로 연다. 뒤 화면을 막고 Esc로 닫힌다. 닫으면 연 버튼으로 초점이 돌아가게 한다.
+- 기본: 폭 600, 안쪽 여백 30(휴대폰 24), 제목과 내용 사이 20, 내용과 버튼 사이 24, 모서리 16, 뒤 막 검정 50%. 넓은 내용은 `dc-dialog--wide`(880).
+- 높이가 700을 넘으면 내용만 스크롤되고 버튼 위에 그림자가 생긴다.
+- 확인창 `dc-dialog--alert`: 가운데 정렬, 최소 460 x 238, 닫기 아이콘은 오른쪽 위. 설명이 짧아 높이가 남으면 제목과 설명이 위아래 가운데에 오고, 버튼은 늘 아래에 붙는다.
+
+## 툴팁
+
+```html
+<span class="dc-tip">
+  <button type="button" class="dc-btn dc-btn--line dc-btn--s" aria-describedby="t1">채점 기준</button>
+  <span class="dc-tooltip" role="tooltip" id="t1" data-side="bottom" data-align="start">맞힌 문항 수로 점수를 매겨요.</span>
+</span>
+```
+- 검정(`dc-tooltip`, 기본)은 꼭 봐야 할 내용, 흰 바탕(`dc-tooltip--light`, 주색 테두리)은 정보성 내용. 값은 에듀테크 Design Library(여백 8/12, 모서리 6, 대상과 간격 10, 글자 최대 폭 380).
+- 위치: `data-side="bottom"`(기본), `"top"`, `"left"`, `"right"`. 위아래일 때 `data-align="center"`(기본), `"start"`, `"end"`. 화면 가장자리 가까이에서는 안쪽으로 펼쳐지게 align을 고른다.
+- 마우스를 올리거나 키보드 초점이 가면 열리고, 그동안 닫히지 않는다. **시간이 지나 저절로 사라지게 하지 않는다**(WCAG 1.4.13). 라이브러리의 "닫기 아이콘 없으면 일정 시간 뒤 사라짐"은 따르지 않는다.
+- Esc로 닫기(필수):
+  ```js
+  root.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    root.querySelectorAll('.dc-tooltip').forEach(function (t) { t.setAttribute('data-hidden', ''); });
+  });
+  root.addEventListener('pointerover', function (e) {
+    var tip = e.target.closest('.dc-tip');
+    if (tip) tip.querySelectorAll('[data-hidden]').forEach(function (t) { t.removeAttribute('data-hidden'); });
+  });
+  root.addEventListener('focusin', function (e) {
+    var tip = e.target.closest('.dc-tip');
+    if (tip) tip.querySelectorAll('[data-hidden]').forEach(function (t) { t.removeAttribute('data-hidden'); });
+  });
+  ```
+- 계속 보여야 하는 안내(처음 쓰는 기능 설명 등)는 `data-open`을 주고 닫기 버튼(`dc-tooltip-close`, 누르는 영역 44)을 넣는다. 닫기를 누르면 `data-open`을 지운다.
+- 태블릿에는 마우스 올리기가 없다. 툴팁에만 중요한 내용을 두지 말고, 누르는 버튼(초점)으로도 열리게 한다.
 
 ## 바텀시트 (휴대폰에서만)
 
@@ -108,7 +191,7 @@
           [다음 행동 버튼 하나]
 ```
 - 처음 쓰는 사람의 빈 화면과 검색 결과 없음은 문구가 다르다. 검색 결과 없음은 검색어를 바꾸는 방법을 알려 준다.
-- 버튼은 하나. 연한 채움이나 채움.
+- 버튼은 하나. 외곽선(`dc-btn--outline`)이나 채움.
 - 큰 일러스트, 이모지, 귀여운 말장난은 넣지 않는다(브랜드 개성의 홍보 영역은 예외).
 
 ## 오류
@@ -144,6 +227,26 @@
 - 선택지 카드: 고른 것은 `--accent-weak` 바탕 + 주색 테두리 1.5px + 채운 체크. 못 고르는 것은 흐리게 + 이유.
 - 마지막 확인 화면에서 입력한 내용을 다시 보여 주고 고칠 수 있게.
 
+**입력 부품** (`tokens.css` 2번, 4번, 에듀테크 Design Library Textfield, Dropdown, Selection controls 값)
+
+```html
+<div class="dc-field">
+  <label class="dc-field-label" for="nm">이름</label>
+  <input class="dc-input" id="nm" aria-describedby="nm-msg">
+  <p class="dc-field-msg" id="nm-msg">한글로 적어 주세요</p>
+</div>
+<label class="dc-choice"><input type="checkbox"><span class="dc-check-box" aria-hidden="true"></span>문자로도 받기</label>
+<label class="dc-choice"><input type="radio" name="grade"><span class="dc-radio-box" aria-hidden="true"></span>1학년</label>
+<label class="dc-choice"><input type="checkbox" role="switch"><span class="dc-switch-track" aria-hidden="true"></span>소리 켜기</label>
+```
+- 입력 칸과 선택 상자: 높이 48(라이브러리 lg), 작은 칸 `dc-input--s`, `dc-select--s` 44(md). 라이브러리 sm 40, xs 34는 쓰지 않는다. 좌우 여백 15, 모서리 8.
+- 글자는 크기와 관계없이 16px. 라이브러리의 15, 14px는 아이폰에서 화면이 확대되므로 따르지 않는다.
+- 테두리는 `--line-control`(라이트, 다크 모두 3:1 이상). 라이브러리의 연한 테두리(1.6:1)는 저시력 학생에게 칸 경계가 보이지 않아 진하게 바꿨다.
+- 입력 중에는 테두리가 진해진다(2px 굵기로 보임). 오류는 `aria-invalid="true"` + 아래에 `dc-field-msg dc-field-msg--error`로 무엇을 어떻게 고칠지. 색만으로 알리지 않는다.
+- 아이콘이 든 칸(검색): `<div class="dc-input-wrap"><input class="dc-input">…<button aria-label="검색"><svg>…</svg></button></div>`. 아이콘 24.
+- 체크 상자, 라디오는 24, 스위치는 40 x 24, 글자와 10 띄움. 진짜 `<input>`은 눈에만 숨기고 옆 `span`이 모양을 그린다. 글자까지 줄 전체가 44 이상으로 눌린다.
+- 스위치는 누르는 즉시 적용되는 설정에만. 저장 버튼을 눌러야 적용되면 체크 상자를 쓴다.
+
 ## 관리 화면 (촘촘)
 
 **틀: 할 일 목록 + 상세 분할**
@@ -162,7 +265,23 @@
 - 숫자 카드 4개 대신 한 문장 + 막대 하나. 막대는 "오늘 할 일이 얼마나 끝났는지"(예: 연락한 연체 8/14)를 보여 준다. 할 일 진행이 없으면 막대를 빼도 된다.
 - 목록 줄은 누르면 오른쪽에 상세. 행동 버튼은 상세 아래에만.
 - 끝난 항목은 접는다. 수십 줄이면 쪽을 나누지 않는다.
-- 표가 필요하면: 머리 12px 회색, 줄 높이 36~40px, 줄 사이 옅은 선, 숫자 오른쪽 정렬, 처리할 칸만 색.
+- 표가 필요하면 `dc-table`을 쓴다(`tokens.css` 7번, 에듀테크 Design Library Table 값). 제목 줄 45, 내용 줄 56, 칸 좌우 15, 글자 14, 가운데 정렬. 글이 긴 열은 `class="is-left"`. 채점, 정답 목록은 `dc-table--exam`(줄 45, 제목 줄 회색 바탕). 고른 줄은 `<tr aria-selected="true">`(연한 주색 바탕, 굵은 주색 글자). 넓으면 `<div class="dc-table-wrap">`로 감싸 가로 스크롤.
+  ```html
+  <div class="dc-table-wrap"><table class="dc-table">
+    <thead><tr><th scope="col">학년</th><th scope="col" class="is-left" aria-sort="ascending">시험지명</th><th scope="col">문제수</th></tr></thead>
+    <tbody><tr><td>중1</td><td class="is-left">1단원 주간평가</td><td>15</td></tr></tbody>
+  </table></div>
+  ```
+- 줄이 많아 쪽을 나눌 때는 `dc-pagination`(`tokens.css` 8번, 에듀테크 Design Library Page controls). 보이는 칸은 28이지만 누르는 영역은 44. 현재 쪽은 `aria-current="page"`(주색 테두리). 첫 쪽에서 이전 버튼은 `disabled`.
+  ```html
+  <nav class="dc-pagination" aria-label="페이지">
+    <button type="button" class="dc-page" aria-label="이전 페이지" disabled><svg>…</svg></button>
+    <button type="button" class="dc-page" aria-current="page">1</button>
+    <button type="button" class="dc-page">2</button>
+    <button type="button" class="dc-page" aria-label="다음 페이지"><svg>…</svg></button>
+  </nav>
+  ```
+- 여러 장을 넘기는 화면(안내, 단계 설명)의 현재 위치는 점 표시 `dc-dots`. 현재 점은 `aria-current="true"`로 길어진다. 점은 누르는 부품이 아니므로 넘기기는 따로 이전, 다음 버튼으로.
 - 필터는 칩 2~4개("확인할 것", "전체"). 고른 칩은 회색 바탕.
 - 선택한 줄의 왼쪽 표시 막대는 모서리 없는 일자, 3px.
 
@@ -177,12 +296,14 @@
 | 스크롤되는 패널 | `class="dc-scroll"` |
 | 대화상자 | `<dialog class="dc-dialog">` |
 | 파일 올리기 | `<input type="file" class="dc-file">` |
-| 체크, 라디오, 슬라이더, 진행 막대 | 클래스 필요 없음 (주색을 `.dc-content`에서 물려받음) |
+| 체크 상자, 라디오, 스위치 | `<label class="dc-choice">` + 모양 `span` ("입력 양식" 참고) |
+| 슬라이더, 진행 막대 | 클래스 필요 없음 (주색을 `.dc-content`에서 물려받음) |
 
 - `<head>`에 `<meta name="color-scheme" content="light dark">`를 넣는다. 래퍼 밖의 화면 스크롤바와 첫 화면이 테마를 따른다.
 - 선택 상자는 고를 것이 6개 이상일 때만 쓴다. 2~5개면 다 보이는 선택 버튼(세그먼트, 라디오 목록)이 학생에게 더 빠르다.
-- 펼친 목록은 모든 브라우저에서 항목 색이 테마를 따르고, Chrome 135 이상에서는 둥근 모서리, 그림자, 고른 항목 강조까지 맞춰진다. 태블릿의 기기 고유 선택 창은 꾸밀 수 없지만 다크 모드는 따른다.
-- 직접 만든 드롭다운과 메뉴: 바탕 `--surface-raised`, 모서리 `--r-card`, 그림자 `--shadow-2`, 최대 높이 `min(320px, 60vh)`에 안쪽 스크롤, 항목 높이 44px 이상(교실 화면은 48px), 고른 항목은 `--accent-weak` 바탕과 체크 아이콘. 위아래 화살표, Enter, Esc로 조작하고 `role="listbox"`, `aria-expanded`를 단다. 화면 밖으로 나가면 위로 펼친다.
+- **드롭다운은 브라우저 기본 `<select class="dc-select">`로 만든다.** JS로 직접 만든 목록은 키보드와 화면 낭독기 처리를 빠뜨리기 쉬워 쓰지 않는다.
+- 펼친 목록은 모든 브라우저에서 항목 색이 테마를 따르고, Chrome 135 이상에서는 에듀테크 Design Library Dropdown 모양(진한 테두리, 모서리 10, 그림자, 5 띄움, 마우스를 올린 항목은 연한 바탕과 굵은 글씨, 고른 항목은 굵은 글씨)까지 맞춰진다. 태블릿의 기기 고유 선택 창은 꾸밀 수 없지만 다크 모드는 따른다.
+- 메뉴(고르는 목록이 아니라 행동 목록)를 직접 만들 때: 위 Dropdown 모양을 따르고, 바탕 `--surface-raised`, 최대 높이 `min(320px, 60vh)`에 안쪽 스크롤, 항목 높이 44px 이상(교실 화면은 48px). 위아래 화살표, Enter, Esc로 조작하고 `role="menu"`, `aria-expanded`를 단다. 화면 밖으로 나가면 위로 펼친다.
 - 스크롤되는 곳은 화면 하나와 꼭 필요한 패널만. 카드마다 스크롤을 만들지 않는다. 태블릿에서 패널 안 스크롤이 화면 전체 스크롤로 번지지 않게 `.dc-scroll`(overscroll-behavior: contain)을 쓴다.
 - `title` 속성 말풍선은 꾸밀 수 없고 태블릿에서 보이지도 않으므로 중요한 설명에 쓰지 않는다.
 
@@ -198,6 +319,36 @@
 - 그림 스타일은 단순하고 깨끗한 디지털 그림. 파티클, 과한 그라디언트, 뜻 없는 장식 효과는 넣지 않는다.
 - 라이트와 다크 양쪽에서 보이도록 중간 밝기 색을 쓰고, 글자나 주요 버튼보다 눈에 띄지 않게 한다.
 - 해상도가 충분한 그림(1x, 2x 두 벌, 또는 SVG)을 쓴다. 칠판 모드에서도 흐려지지 않게 SVG를 먼저 고른다.
+
+## 글자 위계
+
+글자 크기는 직접 고르지 않고 **역할**을 고른다. 역할 클래스에 크기, 굵기, 색이 정해져 있어 어느 콘텐츠에서나 같은 역할은 같은 모습이 된다.
+
+| 역할 | 클래스 (태그) | 크기 (편안) | 굵기, 색 | 쓰는 곳 |
+|---|---|---|---|---|
+| 화면 제목 | `dc-h1` (`h1`) | 24 | Bold, 진한 글자 | 화면 하나에 하나. 질문형 제목, 결과 제목 |
+| 구역 제목 | `dc-h2` (`h2`) | 20 | Bold, 진한 글자 | 화면 안 묶음, 패널, 대화상자 제목 |
+| 카드, 항목 제목 | `dc-h3` (`h3`) | 18 | Bold, 진한 글자 | 구역 안의 카드, 목록 항목 제목 |
+| 본문 | `dc-body` | 16 | Regular, 글자색 | 설명 글 |
+| 보조 | `dc-sub` | 14 | Regular, 연한 글자 | 부가 설명, 날짜, 단위 |
+| 캡션 | `dc-caption` | 13 | Regular, 연한 글자 | 출처, 각주, 표 머리 |
+| 강조 숫자 | `dc-figure` (묶음은 `dc-figure-group`) | 30 | Bold, 고정폭 숫자 | 결과, 점수, 인원처럼 화면의 핵심 숫자 한 묶음 |
+
+촘촘, 칠판 모드에서는 크기가 함께 바뀌고 순서는 그대로다. 색 바탕(성향 카드 등) 위의 보조 글은 연한 글자 대신 `--text`를 쓴다(대비 4.5).
+
+**규칙** (점검 도구 `check.mjs`가 오류로 잡고, AI가 사용자에게 묻지 않고 고친다)
+1. 위 단계 제목은 아래 단계 제목보다 크다. 카드 안 제목은 그 카드가 속한 구역 제목보다 한 단계 아래(`h2` 구역 안의 카드면 `h3`).
+2. 화면에서 가장 큰 글자는 제목이나 강조 숫자다. 일반 글자를 제목보다 크게 하지 않는다.
+3. 굵은 글씨는 제목과 강조할 값에만. 제목이 아닌 글자 중 굵은 글씨(600 이상)는 40% 이하.
+4. 글자 크기는 역할 수(7가지) 이하.
+5. 강조 숫자는 화면에 한 묶음만. 둘 이상이면 "직접 확인"으로 나온다(어느 숫자가 핵심인지는 의미 판단).
+
+**부품 안 글자는 위계 점검에서 뺀다.** 그래프 눈금, 연표, 게이지, 인물 카드 무대처럼 자체 규칙이 있는 부품은 바깥 요소에 `data-dc-part`를 단다. 버튼, 표, 페이지 넘김, 입력, 툴팁, 대화상자, `nav`는 자동으로 빠진다. 부품 안에서도 12px 미만 글자 금지, 대비 기준은 그대로다.
+
+**점검이 잡지 못하는 것** (만드는 AI가 판단한다)
+- 두 제목이 같은 단계로 표시되어 있지만 실제로는 위아래 관계인 경우. 예: "현재 재판부"(구역)와 그 아래 기관 카드 이름을 둘 다 `h2`로 쓰면 둘이 같은 크기여도 점검은 통과한다. 카드가 구역에 속하면 카드 제목을 `h3`로 둔다.
+- 강조 숫자로 고른 값이 정말 화면의 핵심인지.
+- 게임, 캔버스 그림처럼 위치로 의미가 정해지는 화면.
 
 ## 숫자와 차트
 

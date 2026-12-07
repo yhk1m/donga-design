@@ -2,7 +2,20 @@
 
 > **동아 디자인에서는:** 두클래스에 올리는 자료는 CSS와 JS가 모두 `index.html` 한 파일 안에 있어야 하고 외부 패키지를 불러오지 않는다. 그래서 부품은 늘 직접 짠다. 값은 `assets/tokens.css`의 변수로 채우고, 선택자는 `.dc-content .클래스` 형태로 쓴다.
 
-버튼, 바텀시트, 스위치, 입력 칸 같은 부품은 기억으로 대충 그리지 말고, 이 스킬의 패턴(`references/patterns.md`)과 토큰(`references/tokens.md`)을 따라 짠다. `assets/tokens.css` 끝에 브라우저 기본 부품(버튼, 입력 칸, 스위치 등)이 이미 들어 있으니 먼저 그것을 쓴다.
+**참조 순서:** 1순위는 에듀테크 Design Library에서 옮겨 `tokens.css`에 넣어 둔 부품이다. 거기 없는 부품은 아래 순서로 이 스킬의 패턴과 토큰대로 짠다. 어느 쪽이든 두클래스 기준(터치 44px, 대비, 입력 글자 16px)이 우선이다.
+
+| 에듀테크 Design Library에서 옮긴 부품 | 클래스 | 쓰는 법 |
+|---|---|---|
+| Button | `dc-btn` | `patterns.md` "버튼" |
+| Textfield | `dc-field`, `dc-input`, `dc-input-wrap` | `patterns.md` "입력 양식" |
+| Dropdown | `dc-select` (브라우저 기본 select) | `patterns.md` "드롭다운" |
+| Selection controls | `dc-choice` + `dc-check-box`, `dc-radio-box`, `dc-switch-track` | `patterns.md` "입력 양식" |
+| Dialog | `dc-dialog`, `dc-dialog--alert` | `patterns.md` "대화상자" |
+| Tooltip | `dc-tip`, `dc-tooltip` | `patterns.md` "툴팁" |
+| Table | `dc-table`, `dc-table--exam` | `patterns.md` "관리 화면" |
+| Page controls | `dc-pagination`, `dc-page`, `dc-dots` | `patterns.md` "관리 화면" |
+
+아이콘 버튼, 탭, 목록 줄, 태그, 내비게이션, 바텀시트, 토스트처럼 위 표에 없는 부품은 기억으로 대충 그리지 말고, 이 스킬의 패턴(`references/patterns.md`)과 토큰(`references/tokens.md`)을 따라 짠다. `assets/tokens.css` 끝에 브라우저 기본 부품(버튼, 입력 칸, 스위치 등)이 이미 들어 있으니 먼저 그것을 쓴다.
 
 ## 1. 순서
 
