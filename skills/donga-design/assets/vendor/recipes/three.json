@@ -1,0 +1,14 @@
+{
+  "id": "three",
+  "title": "three.js (3D 장면)",
+  "package": "three",
+  "version": "0.187.0",
+  "builder": {
+    "package": "esbuild",
+    "version": "0.28.2"
+  },
+  "global": "THREE",
+  "entry": "export * from 'three';\nexport { OrbitControls } from 'three/addons/controls/OrbitControls.js';\nexport { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';\nexport * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';\n",
+  "needsCsp": "connect-src 'none' (3D 모델은 base64로 JS 안에 넣고 GLTFLoader.parse로 읽는다)",
+  "use": "지구본, 지형, 교실 장면처럼 3D가 꼭 필요한 활동. 3D 모델(.glb)은 파일로 불러오지 않고 base64로 JS 안에 넣는다."
+}
