@@ -1,0 +1,17 @@
+# 홈 화면 입체 아이콘을 새로 만들 때 쓰는 그림 지시문 (references/cover.md 5번)
+# 이미지 생성 도구에 assets/icons/ 의 아이콘 서너 개를 참고 그림으로 함께 주고, 아래 ICONS 줄만 바꿔 쓴다.
+# 만든 뒤 320 x 320 PNG(투명 배경)로 줄여 assets/icons/ 에 영문 소문자 이름으로 넣는다.
+
+Create separate icon images for a middle/high-school SOCIAL STUDIES lesson UI. They must match EXACTLY the style of the attached reference icons so they belong to the same set.
+
+SHARED STYLE (apply identically to every icon):
+- soft 3D clay / matte plastic style like modern education app icons; rounded friendly shapes, slightly chunky
+- slightly isometric 3/4 view from above, same camera angle for all
+- soft studio lighting from top-left, subtle soft contact shadow under the object
+- calm, slightly desaturated palette built from: teal green (#2F9E8C / #7FD0C0), sky blue (#9CC7F0), warm sand (#E9C48A), coral orange (#F07A55), soft wine-rose (#D98A97), off-white; one or two main colors per icon
+- do NOT use the pair "strong blue + strong red" together in one icon; no political party colors; no national flags
+- no text, no letters, no numbers, no logos, no people's faces
+- single object centered with generous padding, transparent background (PNG with alpha), 1024x1024
+
+ICONS:
+1. <name>.png — <무엇을 그릴지 영어로 한 줄> (meaning: <활동의 뜻>)

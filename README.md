@@ -8,7 +8,20 @@ Claude Code나 Codex가 동아출판 자료의 화면을 만들 때 쓰는 프�
 
 ![기후 그래프 읽기 퀴즈 예시: 시작 화면(라이트, 다크), 문제 화면(라이트), 정답 확인(다크)](examples/climate-quiz.png)
 
-위 그림은 학생용 기후 그래프 퀴즈에 이 스킬을 적용한 v1 예시입니다. 왼쪽부터 시작 화면(라이트, 다크), 문제 고르기, 정답 확인(다크) 화면입니다. 버튼과 선택 표시는 v1 당시의 청록(A안)입니다. 지금(v3) 수업 화면은 아래 그림을 보세요.
+위 그림은 학생용 기후 그래프 퀴즈에 이 스킬을 적용한 v1 예시입니다. 왼쪽부터 시작 화면(라이트, 다크), 문제 고르기, 정답 확인(다크) 화면입니다. 버튼과 선택 표시는 v1 당시의 청록(A안)입니다. 지금(v3.1) 홈 화면과 수업 화면은 아래 그림을 보세요.
+
+## 2026년 12월 v3.1: 홈 화면
+
+![v3.1 홈 화면 예시: 학교급, 과목, 단원 칩과 큰 제목, 오른쪽 위 기후 그래프, 아래 활동 카드 3개와 작은 입체 아이콘](examples/climate-cover.png)
+
+활동이 둘 이상인 수업 콘텐츠는 **홈 화면**에서 시작합니다. 두클래스 뷰어가 HTML 콘텐츠를 1280 x 720 한 장으로 그려 통째로 키우고 줄이므로, 홈 화면도 1280 x 720 한 장으로 짭니다.
+
+- **구성은 고정**: 왼쪽 위 학교급, 과목, 단원 칩, 큰 제목과 목표, 오른쪽 위 대표 자료, 아래 활동 카드 3~4개. 콘텐츠마다 자리를 바꾸지 않습니다.
+- **교과서 쪽수는 쓰지 않습니다.** 교육과정이 바뀌면 쪽수는 바뀌지만 개념은 그대로 쓸 수 있습니다.
+- **대표 자료는 콘텐츠 안의 것**(지도, 그래프, 첫 장면 그림)을 그대로 씁니다. 큰 그림은 이것 하나뿐이고, 말풍선은 하나까지, 범례와 눈금은 넣지 않습니다.
+- **입체 아이콘 11종**(`assets/icons/`): 그래프, 지도, 비교, 확인 문제, 국회, 지구본, 실험, 계산기, 인구, 줄다리기, 노트북. 카드 구석에 작게 둡니다. 새로 필요하면 `prompt.txt`로 같은 화풍을 만듭니다.
+- **들어가고 돌아오기**: 활동 카드를 누르면 틀이 `dc:go` 신호로 그 활동에 들어가고, 수업 안 홈 버튼(`data-dc-home`)으로 돌아옵니다.
+- 새 문서: `references/cover.md`.
 
 ## 2026년 12월 v3: 두클래스 수업 뷰어에 맞춘 수업 화면
 
@@ -158,6 +171,7 @@ node skills/douclass-submit/scripts/package.mjs 제출폴더
 ```
 skills/donga-design/
   SKILL.md                   시작 절차, 원칙, 핵심 규칙, 금지 목록, 점검표
+  references/cover.md        v3.1 홈 화면 (1280 x 720 구성, 칩, 대표 자료, 활동 카드, 입체 아이콘)
   references/lesson.md       v3 수업 화면 (뷰어가 맡는 것, 틀, 칸 크기와 분할뷰, 카드, 자료, 버튼, 단계 버튼)
   references/retrofit.md     이미 만든 콘텐츠에 적용하는 절차
   references/content-rules.md  사회과 내용 규칙 (초안)
@@ -173,8 +187,9 @@ skills/donga-design/
   references/components.md   부품 짜기
   references/fonts.md        서체, 칠판 모드 서체와 라이선스
   assets/tokens.css          .dc-content 래퍼용 CSS, 역할별 색, 칠판 모드, v3 수업 화면 부품
-  assets/lesson-shell.html   v3 수업 화면 시작 틀 (두클래스 수업 뷰어용)
-  assets/fonts/              Pretendard 4종과 라이선스
+  assets/lesson-shell.html   v3 수업 화면 시작 틀 (두클래스 수업 뷰어용, 홈 화면 포함)
+  assets/fonts/              Pretendard 6종(400~900)과 라이선스
+  assets/icons/              홈 화면 입체 아이콘 11종과 그림 지시문
   assets/logo/               CI SVG(라이트, 다크), 열림 로고 조각, 시간별 그림
   assets/examples/           적용 예시 코드와 그림
   scripts/rules-check.mjs    래퍼, 접근성, 디자인 규칙, 라이브러리 지문 자동 점검
@@ -208,4 +223,4 @@ docs/
 양정고등학교 지리교사 김용현  
 문의: bgnlkim@gmail.com
 
-함께 만든 사람: sungsil lee ([sungsillee](https://github.com/sungsillee)), v2 수업 화면 틀, 역할별 세 색, 라이브러리 승인 목록, douclass-submit, v3 수업 뷰어 맞춤
+함께 만든 사람: sungsil lee ([sungsillee](https://github.com/sungsillee)), v2 수업 화면 틀, 역할별 세 색, 라이브러리 승인 목록, douclass-submit, v3 수업 뷰어 맞춤, v3.1 홈 화면

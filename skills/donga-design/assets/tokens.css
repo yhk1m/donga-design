@@ -20,6 +20,8 @@
 @font-face { font-family: "Pretendard"; font-weight: 500; font-display: swap; src: url("./assets/fonts/pretendard-medium.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 600; font-display: swap; src: url("./assets/fonts/pretendard-semibold.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 700; font-display: swap; src: url("./assets/fonts/pretendard-bold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; font-display: swap; src: url("./assets/fonts/pretendard-extrabold.woff2") format("woff2"); }   /* 홈 화면 카드 이름 */
+@font-face { font-family: "Pretendard"; font-weight: 900; font-display: swap; src: url("./assets/fonts/pretendard-black.woff2") format("woff2"); }       /* 홈 화면 큰 제목 */
 
 .dc-content {
   /* ===== CI 색 (고정, 바꾸지 않는다) ===== */
@@ -1032,3 +1034,71 @@
 .dc-content .dc-progress li[aria-current="step"] { color: var(--text-strong); font-weight: 800; }
 .dc-content .dc-progress li[aria-current="step"] > span:first-child { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 .dc-content .dc-progress li.is-done > span:first-child { background: var(--accent-weak); color: var(--accent-text); box-shadow: none; }
+
+/* =========================================================
+   홈 화면 (v3.1, references/cover.md)
+   수업 콘텐츠의 첫 화면. 두클래스 뷰어가 1280 x 720 한 장으로 그리므로 px로 짜고,
+   틀 JS가 칸 크기에 맞춰 통째로 줄이고 키운다(--dc-cover-fit). 글자 크기 토큰을 쓰지 않는다.
+   구성: 학교급·과목·단원 칩 / 큰 제목 / 목표 / 대표 자료 카드(오른쪽 위) / 활동 카드 3~4개
+   ========================================================= */
+.dc-content.dc-lesson > .dc-stage, .dc-content.dc-lesson > .dc-cover { grid-area: 1 / 1; }
+.dc-content.dc-lesson > .dc-stage[hidden], .dc-content.dc-lesson > .dc-cover[hidden] { display: none; }
+.dc-content .dc-cover {
+  display: grid; place-items: center; overflow: hidden; min-height: 0;
+  background:
+    radial-gradient(60% 70% at 92% 10%, #f6ead2 0, rgba(246, 234, 210, 0) 62%),
+    radial-gradient(50% 60% at 2% 104%, #dff0ea 0, rgba(223, 240, 234, 0) 60%),
+    #f8faf8;
+}
+.dc-content .dc-cover-page {
+  --cv-shadow: 0 1px 2px rgba(20, 60, 55, .05), 0 8px 24px rgba(20, 60, 55, .08);
+  --cv-shadow-lg: 0 2px 4px rgba(20, 60, 55, .05), 0 18px 40px rgba(20, 60, 55, .12);
+  position: relative; width: 1280px; height: 720px; flex: none; zoom: var(--dc-cover-fit, 1);
+  font-family: Pretendard, system-ui, sans-serif; color: var(--text-strong); letter-spacing: -0.01em; word-break: keep-all;
+}
+/* 학교급, 과목, 단원. 교과서 쪽수는 넣지 않는다(교육과정이 바뀌면 쪽수가 바뀐다) */
+.dc-content .dc-cover-chip { position: absolute; left: 40px; top: 32px; margin: 0; height: 48px; padding: 0 22px 0 16px; border-radius: 999px; display: flex; align-items: center; gap: 12px; background: var(--surface); box-shadow: var(--cv-shadow); font-size: 19px; }
+.dc-content .dc-cover-chip svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.dc-content .dc-cover-chip b { font-weight: 800; }
+.dc-content .dc-cover-chip i { width: 1px; height: 18px; background: var(--line-strong); }
+.dc-content .dc-cover-chip span { color: var(--text-muted); font-weight: 500; }
+.dc-content .dc-cover-title { position: absolute; left: 46px; top: 124px; width: 560px; margin: 0; font-size: 66px; line-height: 1.14; font-weight: 900; letter-spacing: -0.045em; color: var(--text-strong); }
+.dc-content .dc-cover-title em { font-style: normal; color: var(--accent); }   /* 핵심 낱말 하나만 */
+.dc-content .dc-cover-goal { position: absolute; left: 50px; top: 306px; width: 540px; margin: 0; font-size: 22px; line-height: 1.5; font-weight: 500; color: var(--text-muted); }
+/* 대표 자료: 콘텐츠 안의 자료(지도, 그래프, 장면)를 그대로. 말풍선은 하나까지, 범례와 눈금은 넣지 않는다 */
+.dc-content .dc-cover-hero { position: absolute; left: 640px; top: 64px; width: 600px; height: 344px; margin: 0; border-radius: 24px; overflow: hidden; border: 6px solid var(--surface); background: var(--surface); box-shadow: var(--cv-shadow-lg); }
+.dc-content .dc-cover-hero > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dc-content .dc-cover-hero > svg { display: block; width: 100%; height: 100%; }
+.dc-content .dc-cover-callout { position: absolute; margin: 0; padding: 10px 18px; border-radius: 18px; background: var(--surface); box-shadow: var(--cv-shadow-lg); display: flex; flex-direction: column; gap: 2px; }
+.dc-content .dc-cover-callout small { font-size: 17px; font-weight: 500; color: var(--text-muted); }
+.dc-content .dc-cover-callout b { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-strong); }
+/* 활동 카드: 3~4개. 입체 아이콘은 카드 구석에 작게(큰 그림은 대표 자료 하나뿐) */
+.dc-content .dc-cover-cards { position: absolute; left: 40px; right: 40px; top: 452px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) { gap: 20px; }
+.dc-content .dc-cover-card {
+  position: relative; height: 228px; padding: 22px 28px; border: 1px solid rgba(0, 0, 0, .04); border-radius: 24px;
+  background: linear-gradient(160deg, #fff 55%, #f1f9f6); box-shadow: var(--cv-shadow);
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; overflow: hidden; cursor: pointer;
+  font: inherit; color: inherit; transition: transform .15s ease, box-shadow .15s ease;
+}
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-card { padding: 22px 24px; }
+.dc-content .dc-cover-card:nth-child(2) { background: linear-gradient(160deg, #fff 55%, #f3f7fd); }
+.dc-content .dc-cover-card:nth-child(3) { background: linear-gradient(160deg, #fff 55%, #fbf4f5); }
+.dc-content .dc-cover-card:nth-child(4) { background: linear-gradient(160deg, #fff 55%, #faf6ef); }
+.dc-content .dc-cover-card:hover { transform: translateY(-3px); box-shadow: var(--cv-shadow-lg); }
+.dc-content .dc-cover-card:focus-visible { outline: 3px solid var(--focus, var(--text-strong)); outline-offset: 3px; }
+.dc-content .dc-cover-card:first-child { box-shadow: 0 0 0 2px var(--accent), var(--cv-shadow-lg); }   /* 여기서 시작 */
+.dc-content .dc-cover-no { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+.dc-content .dc-cover-name { margin: 4px 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-strong); }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-name { font-size: 27px; }
+.dc-content .dc-cover-desc { max-width: 300px; font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--text-muted); }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-desc { max-width: 220px; }
+.dc-content .dc-cover-art { position: absolute; right: 20px; bottom: 20px; width: 88px; height: 88px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(30, 55, 50, .12)); }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-art { right: 16px; width: 72px; height: 72px; }
+.dc-content .dc-cover-go { position: absolute; left: 28px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 14px rgba(0, 107, 100, .25); }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-go { left: 24px; }
+.dc-content .dc-cover-go svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .dc-content .dc-cover-card { transition: none; } .dc-content .dc-cover-card:hover { transform: none; } }
+/* 수업 안: 홈, 사용 방법, 처음부터는 문제 패널 아래 작은 회색 버튼 한 줄 (lesson.md 2번 7) */
+.dc-content .dc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); flex: none; }
+

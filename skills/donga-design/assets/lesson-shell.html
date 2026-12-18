@@ -7,6 +7,7 @@
   바꾸는 곳은 두 군데뿐이다.
     1. <title>의 제목 (뷰어 머리 띠와 같은 이름. 화면에는 다시 쓰지 않는다)
     2. <main class="dc-stage"> 안의 카드들 (references/lesson.md 3~11번)
+    3. 홈 화면 <section class="dc-cover"> (references/cover.md). 활동이 하나뿐인 짧은 콘텐츠는 지운다
   만들기:
     - <style> 맨 위에 assets/tokens.css 내용을 붙인다.
     - 글꼴은 assets/fonts/ 를 제출 폴더 assets/fonts/ 로 복사한다.
@@ -28,8 +29,28 @@
 <body style="margin:0">
 <div class="dc-content dc-lesson" id="dc-app" data-theme="light" data-board="auto" data-dc-panel="right">
 
-  <main class="dc-stage">
-    <!-- 카드들 (references/lesson.md). 예: 자료 카드 하나 + 오른쪽 .dc-side(수치 칸, 문제 패널) -->
+  <!-- 홈 화면 (references/cover.md). 1280 x 720 한 장. 활동 카드를 누르면 'dc:go' 신호로 그 활동에 들어간다 -->
+  <section class="dc-cover" aria-label="홈">
+    <div class="dc-cover-page">
+      <p class="dc-cover-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><b>중학교 사회 1</b><i></i><span>Ⅱ. 단원 이름</span></p>
+      <h1 class="dc-cover-title">콘텐츠 <em>제목</em></h1>
+      <p class="dc-cover-goal">이 활동에서 무엇을 하는지<br>두 줄 안으로 씁니다.</p>
+      <figure class="dc-cover-hero" aria-label="대표 자료 설명">
+        <!-- 이 콘텐츠의 자료(지도, 그래프, 장면 그림)를 그대로. 범례, 눈금, 출처 줄은 넣지 않는다 -->
+      </figure>
+      <div class="dc-cover-cards">
+        <!-- 활동 카드 3~4개. data-dc-go 값이 'dc:go' 신호의 detail로 간다. 아이콘은 assets/icons/ -->
+        <button type="button" class="dc-cover-card" data-dc-go="1"><span class="dc-cover-no">01</span><span class="dc-cover-name">활동 이름</span><span class="dc-cover-desc">무엇을 하는지 한 줄로 써요.</span><img class="dc-cover-art" src="./assets/icons/graph.png" alt=""><span class="dc-cover-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button type="button" class="dc-cover-card" data-dc-go="2"><span class="dc-cover-no">02</span><span class="dc-cover-name">활동 이름</span><span class="dc-cover-desc">무엇을 하는지 한 줄로 써요.</span><img class="dc-cover-art" src="./assets/icons/map.png" alt=""><span class="dc-cover-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button type="button" class="dc-cover-card" data-dc-go="3"><span class="dc-cover-no">03</span><span class="dc-cover-name">활동 이름</span><span class="dc-cover-desc">무엇을 하는지 한 줄로 써요.</span><img class="dc-cover-art" src="./assets/icons/quiz.png" alt=""><span class="dc-cover-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </div>
+    </div>
+  </section>
+
+  <main class="dc-stage" hidden>
+    <!-- 카드들 (references/lesson.md). 예: 자료 카드 하나 + 오른쪽 .dc-side(수치 칸, 문제 패널)
+         홈 버튼은 문제 패널 아래 작은 회색 버튼 줄에 둔다:
+         <div class="dc-tools"><button type="button" class="dc-btn dc-btn--line dc-btn--s" data-dc-home>홈</button> ...처음부터</div> -->
   </main>
 
 </div>
@@ -39,6 +60,8 @@
    래퍼 id는 dc-app이다. 콘텐츠 JS가 이미 쓰는 id(app 등)와 겹치지 않게 dc- 로 시작한다.
    콘텐츠가 들을 수 있는 신호(root에서):
      'dc:layout'  칸 크기가 바뀌었을 때(분할뷰 켜고 끄기, 전자칠판과 태블릿 크기 전환 포함). 그래프를 다시 그린다
+     'dc:go'      홈 화면 활동 카드를 눌렀을 때. e.detail = 카드의 data-dc-go 값. 그 활동 화면을 그린다
+     'dc:home'    수업 안의 홈 버튼(data-dc-home)으로 홈 화면에 돌아왔을 때
    화면 넘김은 무대(.dc-stage) 안에서 일어난다. window.scrollTo 대신 요소.scrollIntoView({ block: 'nearest' })를 쓴다 */
 (function () {
   var root = document.getElementById('dc-app');
@@ -80,8 +103,34 @@
     }
   }
   board();
+
+  /* 홈 화면(references/cover.md): 1280 x 720 한 장을 칸에 맞춰 통째로 줄이고 키운다 */
+  var cover = root.querySelector('.dc-cover'), stage = root.querySelector('.dc-stage');
+  function fitCover() {
+    if (!cover || cover.hidden) return;
+    var w = cover.clientWidth || root.clientWidth, h = cover.clientHeight || root.clientHeight;
+    if (w && h) root.style.setProperty('--dc-cover-fit', String(Math.round(Math.min(w / 1280, h / 720) * 1000) / 1000));
+  }
+  function showCover() {
+    if (!cover) return;
+    stage.hidden = true; cover.hidden = false; fitCover();
+    var first = cover.querySelector('[data-dc-go]'); if (first) first.focus();
+    root.dispatchEvent(new CustomEvent('dc:home'));
+  }
+  if (cover) {
+    stage.hidden = true; fitCover();
+    cover.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dc-go]'); if (!b) return;
+      cover.hidden = true; stage.hidden = false;
+      root.dispatchEvent(new CustomEvent('dc:go', { detail: b.getAttribute('data-dc-go') }));
+      root.dispatchEvent(new CustomEvent('dc:layout'));
+    });
+    root.addEventListener('click', function (e) { if (e.target.closest('[data-dc-home]')) showCover(); });
+    if (window.ResizeObserver) new ResizeObserver(fitCover).observe(root);
+  } else if (stage) stage.hidden = false;
+
   var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(board, 120); });
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { board(); fitCover(); }, 120); });
 })();
 </script>
 </body>

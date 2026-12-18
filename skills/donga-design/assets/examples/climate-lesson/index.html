@@ -32,6 +32,8 @@
 @font-face { font-family: "Pretendard"; font-weight: 500; font-display: swap; src: url("../../fonts/pretendard-medium.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 600; font-display: swap; src: url("../../fonts/pretendard-semibold.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 700; font-display: swap; src: url("../../fonts/pretendard-bold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 800; font-display: swap; src: url("../../fonts/pretendard-extrabold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 900; font-display: swap; src: url("../../fonts/pretendard-black.woff2") format("woff2"); }
 
 .dc-content {
   /* ===== CI 색 (고정, 바꾸지 않는다) ===== */
@@ -1058,12 +1060,91 @@
 .dc-content .dc-chart .temp { stroke: var(--climate-temp); fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .dc-content .dc-chart .dot { fill: var(--climate-temp); stroke: var(--surface); stroke-width: 2; }
 .dc-content .dc-table tr.is-max td { font-weight: 800; color: var(--text-strong); }
+/* =========================================================
+   홈 화면 (v3.1, references/cover.md)
+   수업 콘텐츠의 첫 화면. 두클래스 뷰어가 1280 x 720 한 장으로 그리므로 px로 짜고,
+   틀 JS가 칸 크기에 맞춰 통째로 줄이고 키운다(--dc-cover-fit). 글자 크기 토큰을 쓰지 않는다.
+   구성: 학교급·과목·단원 칩 / 큰 제목 / 목표 / 대표 자료 카드(오른쪽 위) / 활동 카드 3~4개
+   ========================================================= */
+.dc-content.dc-lesson > .dc-stage, .dc-content.dc-lesson > .dc-cover { grid-area: 1 / 1; }
+.dc-content.dc-lesson > .dc-stage[hidden], .dc-content.dc-lesson > .dc-cover[hidden] { display: none; }
+.dc-content .dc-cover {
+  display: grid; place-items: center; overflow: hidden; min-height: 0;
+  background:
+    radial-gradient(60% 70% at 92% 10%, #f6ead2 0, rgba(246, 234, 210, 0) 62%),
+    radial-gradient(50% 60% at 2% 104%, #dff0ea 0, rgba(223, 240, 234, 0) 60%),
+    #f8faf8;
+}
+.dc-content .dc-cover-page {
+  --cv-shadow: 0 1px 2px rgba(20, 60, 55, .05), 0 8px 24px rgba(20, 60, 55, .08);
+  --cv-shadow-lg: 0 2px 4px rgba(20, 60, 55, .05), 0 18px 40px rgba(20, 60, 55, .12);
+  position: relative; width: 1280px; height: 720px; flex: none; zoom: var(--dc-cover-fit, 1);
+  font-family: Pretendard, system-ui, sans-serif; color: var(--text-strong); letter-spacing: -0.01em; word-break: keep-all;
+}
+/* 학교급, 과목, 단원. 교과서 쪽수는 넣지 않는다(교육과정이 바뀌면 쪽수가 바뀐다) */
+.dc-content .dc-cover-chip { position: absolute; left: 40px; top: 32px; margin: 0; height: 48px; padding: 0 22px 0 16px; border-radius: 999px; display: flex; align-items: center; gap: 12px; background: var(--surface); box-shadow: var(--cv-shadow); font-size: 19px; }
+.dc-content .dc-cover-chip svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.dc-content .dc-cover-chip b { font-weight: 800; }
+.dc-content .dc-cover-chip i { width: 1px; height: 18px; background: var(--line-strong); }
+.dc-content .dc-cover-chip span { color: var(--text-muted); font-weight: 500; }
+.dc-content .dc-cover-title { position: absolute; left: 46px; top: 124px; width: 560px; margin: 0; font-size: 66px; line-height: 1.14; font-weight: 900; letter-spacing: -0.045em; color: var(--text-strong); }
+.dc-content .dc-cover-title em { font-style: normal; color: var(--accent); }   /* 핵심 낱말 하나만 */
+.dc-content .dc-cover-goal { position: absolute; left: 50px; top: 306px; width: 540px; margin: 0; font-size: 22px; line-height: 1.5; font-weight: 500; color: var(--text-muted); }
+/* 대표 자료: 콘텐츠 안의 자료(지도, 그래프, 장면)를 그대로. 말풍선은 하나까지, 범례와 눈금은 넣지 않는다 */
+.dc-content .dc-cover-hero { position: absolute; left: 640px; top: 64px; width: 600px; height: 344px; margin: 0; border-radius: 24px; overflow: hidden; border: 6px solid var(--surface); background: var(--surface); box-shadow: var(--cv-shadow-lg); }
+.dc-content .dc-cover-hero > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dc-content .dc-cover-hero > svg { display: block; width: 100%; height: 100%; }
+.dc-content .dc-cover-callout { position: absolute; margin: 0; padding: 10px 18px; border-radius: 18px; background: var(--surface); box-shadow: var(--cv-shadow-lg); display: flex; flex-direction: column; gap: 2px; }
+.dc-content .dc-cover-callout small { font-size: 17px; font-weight: 500; color: var(--text-muted); }
+.dc-content .dc-cover-callout b { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-strong); }
+/* 활동 카드: 3~4개. 입체 아이콘은 카드 구석에 작게(큰 그림은 대표 자료 하나뿐) */
+.dc-content .dc-cover-cards { position: absolute; left: 40px; right: 40px; top: 452px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) { gap: 20px; }
+.dc-content .dc-cover-card {
+  position: relative; height: 228px; padding: 22px 28px; border: 1px solid rgba(0, 0, 0, .04); border-radius: 24px;
+  background: linear-gradient(160deg, #fff 55%, #f1f9f6); box-shadow: var(--cv-shadow);
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; overflow: hidden; cursor: pointer;
+  font: inherit; color: inherit; transition: transform .15s ease, box-shadow .15s ease;
+}
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-card { padding: 22px 24px; }
+.dc-content .dc-cover-card:nth-child(2) { background: linear-gradient(160deg, #fff 55%, #f3f7fd); }
+.dc-content .dc-cover-card:nth-child(3) { background: linear-gradient(160deg, #fff 55%, #fbf4f5); }
+.dc-content .dc-cover-card:nth-child(4) { background: linear-gradient(160deg, #fff 55%, #faf6ef); }
+.dc-content .dc-cover-card:hover { transform: translateY(-3px); box-shadow: var(--cv-shadow-lg); }
+.dc-content .dc-cover-card:focus-visible { outline: 3px solid var(--focus, var(--text-strong)); outline-offset: 3px; }
+.dc-content .dc-cover-card:first-child { box-shadow: 0 0 0 2px var(--accent), var(--cv-shadow-lg); }   /* 여기서 시작 */
+.dc-content .dc-cover-no { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+.dc-content .dc-cover-name { margin: 4px 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-strong); }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-name { font-size: 27px; }
+.dc-content .dc-cover-desc { max-width: 300px; font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--text-muted); }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-desc { max-width: 220px; }
+.dc-content .dc-cover-art { position: absolute; right: 20px; bottom: 20px; width: 88px; height: 88px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(30, 55, 50, .12)); }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-art { right: 16px; width: 72px; height: 72px; }
+.dc-content .dc-cover-go { position: absolute; left: 28px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 14px rgba(0, 107, 100, .25); }
+.dc-content .dc-cover-cards:has(> :nth-child(4)) .dc-cover-go { left: 24px; }
+.dc-content .dc-cover-go svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .dc-content .dc-cover-card { transition: none; } .dc-content .dc-cover-card:hover { transform: none; } }
+/* 수업 안: 홈, 사용 방법, 처음부터는 문제 패널 아래 작은 회색 버튼 한 줄 (lesson.md 2번 7) */
+.dc-content .dc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); flex: none; }
+
 </style>
 </head>
 <body style="margin:0">
 <div class="dc-content dc-lesson" id="dc-app" data-theme="light" data-board="auto" data-dc-panel="right">
 
-  <main class="dc-stage">
+  <!-- 홈 화면 (references/cover.md) -->
+  <section class="dc-cover" aria-label="홈">
+    <div class="dc-cover-page">
+      <p class="dc-cover-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><b>중학교 사회 1</b><i></i><span>Ⅱ. 다양한 기후 지역</span></p>
+      <h1 class="dc-cover-title">세계의 <em>기후</em>를<br>그래프로 읽기</h1>
+      <p class="dc-cover-goal">기후 그래프의 막대와 꺾은선을 읽고<br>달마다 강수량과 기온을 비교해 봅시다.</p>
+      <figure class="dc-cover-hero" aria-label="서울의 월별 강수량 막대와 기온 꺾은선"><svg viewBox="0 0 588 332" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="588" height="332" fill="#fff"/><line x1="40" x2="548" y1="280" y2="280" stroke="var(--line-strong)"/><rect x="47.6" y="268.4" width="27.1" height="11.5" fill="var(--climate-rain)"/><rect x="90.0" y="266.2" width="27.1" height="13.8" fill="var(--climate-rain)"/><rect x="132.3" y="254.2" width="27.1" height="25.8" fill="var(--climate-rain)"/><rect x="174.6" y="244.2" width="27.1" height="35.8" fill="var(--climate-rain)"/><rect x="217.0" y="222.2" width="27.1" height="57.8" fill="var(--climate-rain)"/><rect x="259.3" y="206.8" width="27.1" height="73.2" fill="var(--climate-rain)"/><rect x="301.6" y="63.3" width="27.1" height="216.7" fill="var(--climate-rain)"/><rect x="344.0" y="88.6" width="27.1" height="191.4" fill="var(--climate-rain)"/><rect x="386.3" y="187.1" width="27.1" height="93.0" fill="var(--climate-rain)"/><rect x="428.6" y="251.4" width="27.1" height="28.6" fill="var(--climate-rain)"/><rect x="471.0" y="250.8" width="27.1" height="29.2" fill="var(--climate-rain)"/><rect x="513.3" y="267.9" width="27.1" height="12.1" fill="var(--climate-rain)"/><polyline points="61.2,236.0 103.5,225.0 145.8,192.0 188.2,159.0 230.5,126.0 272.8,104.0 315.2,87.5 357.5,82.0 399.8,109.5 442.2,142.5 484.5,186.5 526.8,225.0" fill="none" stroke="var(--climate-temp)" stroke-width="3"/><circle cx="61.2" cy="236.0" r="4" fill="var(--climate-temp)"/><circle cx="103.5" cy="225.0" r="4" fill="var(--climate-temp)"/><circle cx="145.8" cy="192.0" r="4" fill="var(--climate-temp)"/><circle cx="188.2" cy="159.0" r="4" fill="var(--climate-temp)"/><circle cx="230.5" cy="126.0" r="4" fill="var(--climate-temp)"/><circle cx="272.8" cy="104.0" r="4" fill="var(--climate-temp)"/><circle cx="315.2" cy="87.5" r="4" fill="var(--climate-temp)"/><circle cx="357.5" cy="82.0" r="4" fill="var(--climate-temp)"/><circle cx="399.8" cy="109.5" r="4" fill="var(--climate-temp)"/><circle cx="442.2" cy="142.5" r="4" fill="var(--climate-temp)"/><circle cx="484.5" cy="186.5" r="4" fill="var(--climate-temp)"/><circle cx="526.8" cy="225.0" r="4" fill="var(--climate-temp)"/><text x="61.2" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">1</text><text x="103.5" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">2</text><text x="145.8" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">3</text><text x="188.2" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">4</text><text x="230.5" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">5</text><text x="272.8" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">6</text><text x="315.2" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">7</text><text x="357.5" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">8</text><text x="399.8" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">9</text><text x="442.2" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">10</text><text x="484.5" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">11</text><text x="526.8" y="304" text-anchor="middle" font-size="15" fill="var(--text-muted)">12</text></svg></figure>
+      <p class="dc-cover-callout" style="left: 676px; top: 90px;"><small>서울</small><b>연 강수량 1,434mm</b></p>
+      <div class="dc-cover-cards"><button type="button" class="dc-cover-card" data-dc-go="graph"><span class="dc-cover-no">01</span><span class="dc-cover-name">그래프 읽기</span><span class="dc-cover-desc">막대와 꺾은선이 무엇을 뜻하는지 봐요.</span><img class="dc-cover-art" src="../../icons/graph.png" alt=""><span class="dc-cover-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="dc-cover-card" data-dc-go="table"><span class="dc-cover-no">02</span><span class="dc-cover-name">표로 보기</span><span class="dc-cover-desc">달마다 강수량과 기온을 표로 봐요.</span><img class="dc-cover-art" src="../../icons/compare.png" alt=""><span class="dc-cover-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="dc-cover-card" data-dc-go="quiz"><span class="dc-cover-no">03</span><span class="dc-cover-name">확인 문제</span><span class="dc-cover-desc">비가 가장 많은 달을 찾아요.</span><img class="dc-cover-art" src="../../icons/quiz.png" alt=""><span class="dc-cover-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+    </div>
+  </section>
+
+  <main class="dc-stage" hidden>
     <section class="dc-card" data-dc-chart="seoul" aria-labelledby="c-title">
       <div class="dc-card-head">
         <h2 class="dc-card-title" id="c-title">서울의 기후 그래프</h2>
@@ -1097,6 +1178,7 @@
           <button type="button" class="dc-btn dc-btn--primary" id="check" disabled>정답 확인하기</button>
         </div>
       </section>
+      <div class="dc-tools"><button type="button" class="dc-btn dc-btn--line dc-btn--s" data-dc-home>홈</button></div>
     </div>
   </main>
 
@@ -1104,8 +1186,12 @@
 
 <script>
 /* 수업 화면 틀 JS: 고치지 않고 그대로 쓴다. 콘텐츠 JS는 이 아래 따로 쓴다.
+   래퍼 id는 dc-app이다. 콘텐츠 JS가 이미 쓰는 id(app 등)와 겹치지 않게 dc- 로 시작한다.
    콘텐츠가 들을 수 있는 신호(root에서):
-     'dc:layout'  칸 크기가 바뀌어 전자칠판, 태블릿 크기가 바뀌었을 때 (그래프를 다시 그린다) */
+     'dc:layout'  칸 크기가 바뀌었을 때(분할뷰 켜고 끄기, 전자칠판과 태블릿 크기 전환 포함). 그래프를 다시 그린다
+     'dc:go'      홈 화면 활동 카드를 눌렀을 때. e.detail = 카드의 data-dc-go 값. 그 활동 화면을 그린다
+     'dc:home'    수업 안의 홈 버튼(data-dc-home)으로 홈 화면에 돌아왔을 때
+   화면 넘김은 무대(.dc-stage) 안에서 일어난다. window.scrollTo 대신 요소.scrollIntoView({ block: 'nearest' })를 쓴다 */
 (function () {
   var root = document.getElementById('dc-app');
   var auto = root.getAttribute('data-board') === 'auto';
@@ -1146,8 +1232,34 @@
     }
   }
   board();
+
+  /* 홈 화면(references/cover.md): 1280 x 720 한 장을 칸에 맞춰 통째로 줄이고 키운다 */
+  var cover = root.querySelector('.dc-cover'), stage = root.querySelector('.dc-stage');
+  function fitCover() {
+    if (!cover || cover.hidden) return;
+    var w = cover.clientWidth || root.clientWidth, h = cover.clientHeight || root.clientHeight;
+    if (w && h) root.style.setProperty('--dc-cover-fit', String(Math.round(Math.min(w / 1280, h / 720) * 1000) / 1000));
+  }
+  function showCover() {
+    if (!cover) return;
+    stage.hidden = true; cover.hidden = false; fitCover();
+    var first = cover.querySelector('[data-dc-go]'); if (first) first.focus();
+    root.dispatchEvent(new CustomEvent('dc:home'));
+  }
+  if (cover) {
+    stage.hidden = true; fitCover();
+    cover.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dc-go]'); if (!b) return;
+      cover.hidden = true; stage.hidden = false;
+      root.dispatchEvent(new CustomEvent('dc:go', { detail: b.getAttribute('data-dc-go') }));
+      root.dispatchEvent(new CustomEvent('dc:layout'));
+    });
+    root.addEventListener('click', function (e) { if (e.target.closest('[data-dc-home]')) showCover(); });
+    if (window.ResizeObserver) new ResizeObserver(fitCover).observe(root);
+  } else if (stage) stage.hidden = false;
+
   var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(board, 120); });
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { board(); fitCover(); }, 120); });
 })();
 </script>
 <script>
@@ -1251,6 +1363,15 @@
     check.textContent = '다시 풀기';
   });
 })();
+
+  /* 홈 화면 카드에서 들어오기 (references/cover.md 6번) */
+  (function () {
+    var root = document.getElementById('dc-app');
+    root.addEventListener('dc:go', function (e) {
+      root.querySelector(e.detail === 'table' ? '#t-table' : '#t-graph').click();
+      if (e.detail === 'quiz') { var o = root.querySelector('.dc-option'); if (o) o.focus(); }
+    });
+  })();
 </script>
 </body>
 </html>

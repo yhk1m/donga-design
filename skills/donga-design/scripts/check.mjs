@@ -104,7 +104,7 @@ function one(i) {
         if (w >= 900 && h >= 850 && w >= h) {
           let small = 0, min = 99, at = ''; const floor = Math.max(20, h * 0.026) - 1;
           d.querySelectorAll('.dc-content *').forEach(el => {
-            if (el.closest('svg') || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;   // svg 글자는 viewBox 배율이라 따로 본다
+            if (el.closest('svg') || el.closest('.dc-cover') || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;   // svg 글자는 viewBox 배율이라 따로 본다. 홈 화면(.dc-cover)은 1280 x 720 캔버스째 커진다
             const r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
             const cs = d.defaultView.getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity === 0) return;
             const px = parseFloat(cs.fontSize) * (el.currentCSSZoom || 1);
