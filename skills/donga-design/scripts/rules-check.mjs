@@ -96,6 +96,33 @@ scan(page, 0, /<form\b[^>]*action\s*=/gi, '오류', '이동', '폼을 다른 주
 }
 
 // ----- 동아출판 웹 콘텐츠 기술 요건 -----
+// 수업 뷰어: 머리 띠, 도구 막대, 로고 열림은 뷰어가 맡는다 (references/lesson.md 1번)
+// 실제 태그에서만 찾는다(<style>, <script> 속 주석 예시는 빼고). 줄 번호를 지키려고 빈칸으로 바꾼 사본을 쓴다
+const markup = page.replace(/<style\b[\s\S]*?<\/style>|<script\b[\s\S]*?<\/script>/gi, blank);
+const noComments = page.replace(/\/\*[\s\S]*?\*\//g, blank);
+if (/<[a-z][^>]*\bclass\s*=\s*["'][^"']*\bdc-lesson(?![\w-])/i.test(markup)) {
+  scan(markup, 0, /class\s*=\s*["'][^"']*\b(?:dc-topbar|dc-intro|dc-gear|dc-sheet|dc-levels|dc-credit)\b[^"']*["']/gi, '오류', '수업 뷰어',
+    '상단바, 단원 표시, 설정 버튼, 로고 열림, 바닥글은 두클래스 수업 뷰어가 맡아요. 콘텐츠에서 빼요');
+  scan(markup, 0, /<(?:header|footer)\b/gi, '오류', '수업 뷰어', '머리 띠와 바닥글은 수업 뷰어가 맡아요. <header>, <footer>를 빼요');
+  scan(markup, 0, /class\s*=\s*["'][^"']*\bdc-logo\b/gi, '오류', '수업 뷰어', '수업 콘텐츠에는 로고를 넣지 않아요 (references/brand.md 5번)');
+  // 수업 화면은 무대 안에서만 넘어간다. 창 전체를 움직이는 코드는 아무 일도 하지 않는다 (references/lesson.md 2번)
+  scan(noComments, 0, /\bwindow\.scroll(?:To|By)?\s*\(|\b(?:document\.documentElement|document\.body|document\.scrollingElement)\.scrollTop\s*=/g, '확인', '화면 넘김',
+    '수업 화면은 무대(.dc-stage) 안에서만 넘어가요. 창 전체를 움직이는 코드 대신 요소.scrollIntoView({ block: \'nearest\' })를 써요');
+}
+
+// 글꼴 파일 이름: 부르는 이름과 실제 파일 이름의 대소문자가 같아야 한다 (대소문자를 가리는 서버에서 글꼴이 안 불러와진다)
+for (const m of noComments.matchAll(/url\(\s*["']?(\.?\/?[^"')]+?\.(?:woff2?|ttf|otf))["']?\s*\)/gi)) {
+  const rel = m[1].replace(/^\.\//, ''), abs = join(dirname(html), rel), dir = dirname(abs);
+  if (!existsSync(dir)) { add('확인', '글꼴 파일', file, page.slice(0, m.index).split('\n').length, `${rel} 폴더가 없어요. assets/fonts/의 글꼴을 이 위치로 복사했는지 봐요`); continue; }
+  const names = readdirSync(dir), want = basename(abs);
+  if (!names.includes(want)) {
+    const near = names.find(n => n.toLowerCase() === want.toLowerCase());
+    add(near ? '오류' : '확인', '글꼴 파일', file, noComments.slice(0, m.index).split('\n').length,
+      near ? `${rel}를 부르는데 실제 파일은 ${near}예요. 대소문자가 다르면 서버에서 글꼴이 안 불러와져요. 파일 이름을 소문자로 맞춰요`
+           : `${rel} 파일이 없어요. assets/fonts/의 글꼴을 복사했는지 봐요`);
+  }
+}
+
 // R1-3 일반 script만 (type="module"은 파일을 더블클릭해 열면 막힌다)
 scan(page, 0, /<script\b[^>]*\btype\s*=\s*["']?module/gi, '오류', '기술 요건', 'type="module"을 쓰지 않아요. 일반 <script>로 (파일을 더블클릭해 열면 막혀요)');
 // R5-6 파일 이름: 영문 소문자, 숫자, -, _ (제출 폴더를 줬을 때)

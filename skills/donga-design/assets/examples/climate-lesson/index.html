@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- 동아 디자인 v2 적용 예시: assets/lesson-shell.html 에 tokens.css, 로고, 이 콘텐츠 카드를 넣은 것 -->
 <html lang="ko">
 <head>
+<!-- 동아 디자인 v3 수업 화면 예시: assets/lesson-shell.html + assets/tokens.css + 이 콘텐츠의 카드. 두클래스 수업 뷰어 칸에 맞춘다 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <!-- 통신 차단 울타리(CSP): 이 화면 안의 어떤 코드도 외부와 주고받지 못하게 한다. 지우거나 넓히지 않는다.
      파일을 불러오는 기능(fetch)은 쓰지 않는다. 3D 모델도 JS 안에 넣는다 (references/libraries.md) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
@@ -19,10 +19,11 @@
        태그 선택자, :root, *, !important를 쓰지 않는다. 새 규칙도 ".dc-content .클래스" 형태로만 쓴다.
     3. 색은 정해져 있다. 아래 "CI 색"과 "콘텐츠 색 조합" 블록을 바꾸지 않는다. 다른 색이 필요하면 역할 색(--accent, --group-1 등)을 쓴다.
     4. 다이얼: 래퍼나 그 안의 영역에 data-density="compact"(촘촘), data-personality="brand"(브랜드).
-       색: v2부터 초록(--accent), 파랑(--accent-2), 와인(--accent-3)을 한 화면에서 역할별로 함께 쓴다.
+       색: 녹색(--accent, 주요), 파랑(--accent-2, 보조), 와인(--accent-3, 강조)을 역할별로 함께 쓴다. 바탕, 선, 회색은 두클래스 수업 뷰어에 맞춘다.
        data-palette는 v1 자료를 위해 남겨 둔 것이다. 새 콘텐츠에는 쓰지 않는다.
-       칠판 모드: 래퍼에 data-board="on". 전자칠판에서 교사가 버튼으로 켜고 끈다 (references/board.md).
+       칠판 모드: 래퍼에 data-board="on". 수업 화면 틀은 콘텐츠 칸 크기를 보고 저절로 켠다 (references/board.md).
     5. 다크 모드: 시스템 설정을 따르고, 래퍼나 그 안의 영역에 data-theme="light|dark"로 강제할 수 있다.
+       수업 콘텐츠(두클래스 수업 뷰어)는 뷰어가 밝은 화면이라 늘 밝게(data-theme="light") 쓴다.
   글꼴: 외부 CDN을 쓰지 않는다. assets/fonts/ 의 Pretendard를 아래 @font-face로 불러온다.
         칠판 모드 서체 KoddiUD 온고딕은 라이선스 확인 뒤 파일을 넣고 @font-face를 더한다 (references/fonts.md 4번).
 */
@@ -39,10 +40,11 @@
 
   /* ===== 콘텐츠 색 조합 (두클래스 브랜드 색 Green, Blue + CI 와인, references/brand.md 2번) =====
      CI 빨강은 로고에만 남기고, 콘텐츠 안 버튼과 그래프에는 쓰지 않는다.
-     기본은 1 초록(Green). 래퍼에 data-palette="blue" | "wine"을 주면 2, 3으로 바뀐다.
+     주색은 두클래스 녹색(아래 역할 색).
+     (v1) 래퍼에 data-palette="blue" | "wine"을 주면 옛 색 조합 2, 3으로 바뀐다.
      브랜드 기준색 500은 흰 글자 대비가 낮아(2.2) 버튼에 쓰지 않고, 역할마다 단계를 나눠 쓴다.
      두 무리(남녀 등)를 견주는 색은 --group-1, --group-2만 쓴다. 빨강과 검정, 파랑과 분홍 금지. */
-  --accent-light: #006b64;       /* 주색, 라이트: Green/800. 흰 글자 대비 6.4 */
+  --accent-light: #006b64;       /* 주색, 라이트: 두클래스 Green/800. 흰 글자 대비 6.4 */
   --on-accent-light: #ffffff;
   --accent-dark: #5fcfbf;        /* 주색, 다크: Green/400(#34d8bd)의 채도를 0.135에서 0.105로 낮춤(형광 방지). 위 글자 대비 9.5 */
   --on-accent-dark: #001b1c;
@@ -52,19 +54,20 @@
   --data-1-dark:  #7ddbcd; --data-2-dark:  #eea74a; --data-3-dark:  #d0d5dd; --data-4-dark:  #6b7380;
   --second-base: #333333;        /* 보조색 = CI 먹: 머리 띠, 로고, 차트 셋째 계열. 버튼에 쓰지 않음 */
 
-  /* ===== v2 역할 색: 세 색을 한 화면에서 역할별로 함께 쓴다 (references/brand.md 2번) =====
-     초록 --accent   : 기본색. 주요 버튼(정답 확인하기), 선택 상태, 진행. 화면에서 가장 중요한 행동.
-     파랑 --accent-2 : 보조 행동(힌트 보기, 자세히 보기). 연한 파랑 면 + 파랑 글자. 채움 버튼으로 쓰지 않는다.
-     와인 --accent-3 : 강조 표시(핵심 개념 배지, 중요한 낱말). 누르는 것에 쓰지 않는다.
-     값은 두클래스 공식 단계색: Green/800, Blue/800, CI 와인. 다크는 Green/400(채도 낮춤), Blue/300, 연한 와인. */
-  --accent-2-light: #0050b8; --accent-2-dark: #80c8ff;   /* 흰 면 위 대비 7.4, 다크 면 위 9.0 */
+  /* ===== v3 역할 색 (references/brand.md 2번) =====
+     녹색 --accent   : 기본색. 주요 버튼(정답 확인하기), 선택 상태, 진행. 두클래스 Green/800.
+                       수업 뷰어의 남색 머리 띠, 파랑 다운로드 버튼과 다른 색이라 "이 활동에서 가장 중요한 버튼"이 바로 보이고,
+                       사회과의 파랑 자료(바다, 하천, 강수 막대)와도 겹치지 않는다.
+     파랑 --accent-2 : 보조 행동(힌트 보기, 자세히 보기). 연한 파랑 면 + 파랑 글자. 채움 버튼으로 쓰지 않는다(뷰어 다운로드 버튼과 겹친다).
+     와인 --accent-3 : 강조 표시(핵심 개념 배지, 중요한 낱말). 누르는 것에 쓰지 않는다. */
+  --accent-2-light: #0050b8; --accent-2-dark: #80c8ff;   /* 두클래스 Blue/800, Blue/300. 흰 면 위 대비 7.4, 다크 면 위 9.0 */
   --accent-3-light: #93202d; --accent-3-dark: #ff9595;   /* 흰 면 위 대비 8.5, 다크 면 위 7.0 */
 
   /* ===== 회색 10단계 (남색 기운) ===== */
   --gray-50: #f8f9fb;
-  --gray-100: #f1f3f6;
+  --gray-100: #f2f4f6;   /* 두클래스 뷰어 바탕 */
   --gray-200: #e4e7ec;
-  --gray-300: #d0d5dd;
+  --gray-300: #cdd2d8;   /* 두클래스 뷰어 도구 막대 선 */
   --gray-400: #a9b1bd;
   --gray-500: #868f9c;
   --gray-600: #646d7a;
@@ -328,6 +331,7 @@
 }
 
 /* ===== 칠판 모드 (references/board.md) =====
+   수업 화면 틀은 콘텐츠 칸이 넓고 높으면(가로 900 이상, 세로 850 이상, 가로가 더 김) 저절로 켠다.
    교실 전자칠판(65~86인치, 1920 x 1080)에서 맨 뒷자리(약 8m)까지 읽히게 한다.
    글자 크기를 화면 높이(vh)에 맞추므로 칠판 크기와 화면 배율이 달라도 비율이 같다.
    1080 높이 기준: 질문 46, 본문 34, 그래프 숫자 30, 가장 작은 글자 28px. 본문 굵기는 한 단계 올린다.
@@ -832,47 +836,12 @@
 .dc-content .dc-btn-stack { display: grid; gap: 10px; }
 
 /* =====================================================================
-   v2 수업 화면 틀 (references/lesson.md). 모든 수업 콘텐츠가 같은 틀을 쓴다.
-   <div class="dc-content dc-lesson" data-board="on|off" data-dc-panel="right|left" data-dc-topbar="show|hide">
-     <header class="dc-topbar"> 제목, 학교급 묶음, 설정 버튼, 설정판 </header>
-     <main class="dc-stage">
-    <section class="dc-card" data-dc-chart="seoul" aria-labelledby="c-title">
-      <div class="dc-card-head">
-        <h2 class="dc-card-title" id="c-title">서울의 기후 그래프</h2>
-        <div class="dc-seg" role="tablist" aria-label="자료 보기 방식">
-          <button type="button" role="tab" aria-selected="true" aria-controls="c-graph" id="t-graph">그래프</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="c-table" id="t-table" tabindex="-1">표</button>
-        </div>
-      </div>
-      <div class="dc-media-box" id="c-graph" role="tabpanel" aria-labelledby="t-graph"><svg class="dc-chart" role="img" aria-label="서울의 월별 강수량 막대와 기온 꺾은선"></svg></div>
-      <div class="dc-table-wrap" id="c-table" role="tabpanel" aria-labelledby="t-table" hidden>
-        <table class="dc-table"><thead><tr><th scope="col">월</th><th scope="col">강수량 (mm)</th><th scope="col">기온 (℃)</th></tr></thead><tbody></tbody></table>
-      </div>
-      <p class="dc-caption dc-src">자료: 기상청 평년값(1991~2020)을 줄여 나타낸 견본</p>
-    </section>
-
-    <div class="dc-side">
-      <div class="dc-stats dc-figure-group">
-        <div class="dc-card dc-stat"><small>연 강수량</small><b class="num dc-figure" id="sum"></b></div>
-        <div class="dc-card dc-stat dc-stat--locked" id="lock"><small>비가 가장 많은 달</small>
-          <span class="dc-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>정답 확인 후 보여요</span>
-          <b class="num dc-figure" hidden>7<em>월</em></b>
-        </div>
-      </div>
-      <section class="dc-card dc-panel" aria-labelledby="q">
-        <span class="dc-badge-key">핵심 개념</span>
-        <h2 class="dc-question" id="q">비가 가장 많이 내리는 달은 언제일까요?</h2>
-        <ul class="dc-options" aria-labelledby="q"></ul>
-        <div class="dc-feedback" role="status" hidden></div>
-        <div class="dc-actions">
-          <button type="button" class="dc-btn dc-btn--hint" id="hint">힌트 보기</button>
-          <button type="button" class="dc-btn dc-btn--primary" id="check" disabled>정답 확인하기</button>
-        </div>
-      </section>
-    </div>
-  </main>
-     <div class="dc-intro"> 로고 열림 + 큰 제목 </div>
-   </div>
+   v3 수업 화면 틀 (references/lesson.md). 모든 수업 콘텐츠가 같은 틀을 쓴다.
+   두클래스 수업 뷰어가 위에 머리 띠(제목, 공유), 아래에 도구 막대(필기, 확대, 전체 화면)를 둔다.
+   그래서 콘텐츠에는 상단바, 바닥글, 설정 버튼, 로고 열림 화면이 없다. 뷰어가 준 칸을 카드로만 채운다.
+   구조: div.dc-content.dc-lesson#dc-app [data-theme=light] [data-board=auto|on|off] [data-dc-panel=right|left]
+           > main.dc-stage > 흰 카드들
+   분할뷰에서는 칸이 화면 절반 폭이 된다. 폭이 좁으면 카드가 한 줄로 쌓인다.
    틀이 쓰는 속성은 data-dc-* 로 시작한다(콘텐츠 자체의 data-mode 등과 부딪히지 않게).
    틀 HTML과 JS는 assets/lesson-shell.html 에 있다. 이 블록을 고치지 말고 그대로 쓴다.
    ===================================================================== */
@@ -880,91 +849,48 @@
   --stage-gap: var(--sp-5);
   --stage-pad: var(--sp-6);
   --card-pad: var(--sp-6);
-  --topbar-h: 4.5rem;          /* 태블릿 72 */
-  --strip-h: 3.5rem;           /* 상단바를 숨겼을 때 남는 띠 56 */
-  --gear: var(--touch);
   --line-press: color-mix(in oklab, var(--text-strong) 22%, var(--surface));   /* 누르는 것의 테두리 */
-  display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
+  display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
   height: 100vh; height: 100dvh; min-height: 0;
   background: var(--bg); word-break: keep-all; overflow-wrap: anywhere;
 }
 .dc-content.dc-lesson[data-board="on"] {
   --stage-gap: max(1.25rem, 2.2vh); --stage-pad: max(1.5rem, 4vh); --card-pad: max(1.5rem, 4vh);
-  --topbar-h: max(4.5rem, 11.5vh);   /* 124 */
-  --strip-h: max(3.5rem, 8vh);
-  --gear: max(2.75rem, 6.6vh);
 }
-/* 기후 그래프 고정 색: 강수량은 파랑 막대(늘 각진 네모, 모서리 둥글리기 없음), 기온은 빨강 꺾은선. 교과서 관례라 바꾸지 않는다 */
+/* 기후 그래프 고정 색: 강수량은 파랑 막대(늘 각진 네모, 모서리 둥글리기 없음), 기온은 빨강 꺾은선. 교과서 관례라 바꾸지 않는다.
+   강수 파랑은 버튼 파랑(--accent)보다 밝은 하늘색이라 막대가 버튼처럼 보이지 않는다 */
 .dc-content { --climate-rain: #3d8bef; --climate-temp: #d6453d; }
 @media (prefers-color-scheme: dark) { .dc-content:not([data-theme="light"]) { --climate-rain: #7ab6fb; --climate-temp: #ff8a80; } }
 .dc-content[data-theme="dark"], .dc-content [data-theme="dark"] { --climate-rain: #7ab6fb; --climate-temp: #ff8a80; }
 @media (prefers-color-scheme: dark) { .dc-content.dc-lesson:not([data-theme="light"]) { --line-press: color-mix(in oklab, var(--text-strong) 26%, var(--surface)); } }
 .dc-content.dc-lesson[data-theme="dark"] { --line-press: color-mix(in oklab, var(--text-strong) 26%, var(--surface)); }
 
-/* ---- 상단바: 흰 띠, 고정. 제목이 가장 크고 오른쪽에 학교급 묶음, 맨 끝에 설정 버튼 ---- */
-.dc-content .dc-topbar {
-  position: sticky; top: 0; z-index: var(--z-sticky);
-  display: flex; align-items: center; gap: var(--sp-6);
-  min-height: var(--topbar-h); padding: 0 var(--stage-pad);
-  background: var(--surface); box-shadow: 0 1px 0 var(--line), var(--shadow-2);
-}
-.dc-content .dc-topbar-title {
-  flex: 1 1 auto; min-width: 0; margin: 0;
-  font-size: var(--fs-title-l); font-weight: 800; line-height: var(--lh-title); letter-spacing: -0.04em; color: var(--text-strong);
-}
-.dc-content .dc-levels { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-1); margin: 0; }
-/* 학교급마다 한 묶음: [학교급] 과목 | 단원. 단원을 모르면 비워 두고 지어 넣지 않는다 */
-.dc-content .dc-level { display: flex; align-items: center; gap: 0.5em; margin: 0; font-size: var(--fs-small); color: var(--text-muted); white-space: nowrap; }
-.dc-content .dc-level b { padding: 0.1em 0.55em; border-radius: var(--r-badge); background: var(--accent-weak); color: var(--accent-text); font-weight: 700; }
-.dc-content .dc-level span + span::before { content: ""; display: inline-block; width: 1px; height: 0.9em; margin-right: 0.5em; vertical-align: -0.1em; background: var(--line-strong); }
-.dc-content .dc-topbar-extra { flex: none; display: flex; gap: var(--sp-2); }   /* 처음부터 같은 콘텐츠 전체 행동 (회색 외곽선 버튼) */
+/* 기존 px 고정 콘텐츠 맞춤 (references/retrofit.md 7번). 래퍼에 data-dc-fit="1280x596" 또는 "1280x596/640".
+   전자칠판 칸에서 틀 JS가 배율(--dc-fit, 1~1.6)을 정하고 data-board="fit"으로 둔다. 무대 전체를 zoom으로 키우고,
+   키운 만큼 무대 높이를 줄여 칸에 딱 맞춘다. 칠판 글자 토큰은 "on"에서만 켜지므로 두 번 커지지 않는다.
+   분할뷰 칠판 칸에서는 data-dc-narrow="on"이 된다. 콘텐츠는 이때의 좁은 배치(한 줄로 쌓기)를 이 속성으로 쓴다
+   (원본의 좁은 화면 @media는 배율을 모르므로 그대로는 켜지지 않는다) */
+.dc-content.dc-lesson[data-board="fit"] > .dc-stage { zoom: var(--dc-fit, 1); height: calc(100dvh / var(--dc-fit, 1)); min-height: 0; overflow: auto; }
+.dc-content.dc-lesson[data-board="fit"] dialog { max-height: calc(100dvh / var(--dc-fit, 1) - 2rem); max-width: calc(100vw / var(--dc-fit, 1) - 2rem); }
 
-/* 설정 버튼: 콘텐츠 위에 띄우지 않는다. 늘 상단바 오른쪽 끝, 테두리와 바탕 없는 아이콘 */
-.dc-content .dc-gear {
-  flex: none; display: grid; place-items: center; width: var(--gear); height: var(--gear); margin-right: calc(var(--gear) * -0.15);
-  border: 0; border-radius: var(--r-full); background: transparent; color: var(--icon-muted); cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-.dc-content .dc-gear:hover, .dc-content .dc-gear[aria-expanded="true"] { background: var(--fill-subtle); color: var(--text-strong); }
-.dc-content .dc-gear svg { width: 55%; height: 55%; }
-/* 설정판: 상단바 아래 오른쪽으로 열린다. 열려 있는 동안만 위에 덮인다 */
-.dc-content .dc-sheet {
-  position: absolute; top: calc(100% + var(--sp-2)); right: var(--stage-pad); z-index: var(--z-sheet);
-  display: grid; gap: var(--sp-3); min-width: 17rem; padding: var(--sp-5);
-  background: var(--surface-raised); color: var(--text-strong); border-radius: var(--r-card);
-  box-shadow: var(--shadow-3), 0 0 0 1px var(--line); font-size: var(--fs-small);
-}
-.dc-content .dc-sheet[hidden] { display: none; }
-.dc-content .dc-sheet p { margin: 0 0 var(--sp-1); color: var(--text-muted); font-weight: 600; }
+/* 탭, 세그먼트: 자료 카드 머리에서 그래프와 표를 바꿔 볼 때 */
 .dc-content .dc-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: var(--r-full); background: var(--fill-subtle); }
 .dc-content .dc-seg button {
   min-height: var(--touch); padding: 0 0.9em; border: 0; border-radius: var(--r-full); background: none;
   font: inherit; font-weight: 600; color: var(--text); cursor: pointer;
 }
 .dc-content .dc-seg button[aria-pressed="true"], .dc-content .dc-seg button[aria-selected="true"] { background: var(--surface-raised); color: var(--text-strong); font-weight: 800; box-shadow: var(--shadow-1); }
-/* 상단바 숨기기: 얇은 띠만 남고 그 안에 "제목 보기"와 설정 버튼. 콘텐츠를 가리지 않고 아래로 민다 */
-.dc-content .dc-topbar-show { display: none; }
-.dc-content.dc-lesson[data-dc-topbar="hide"] .dc-topbar { min-height: var(--strip-h); background: var(--bg); box-shadow: none; justify-content: flex-end; }
-.dc-content.dc-lesson[data-dc-topbar="hide"] .dc-topbar-title,
-.dc-content.dc-lesson[data-dc-topbar="hide"] .dc-levels,
-.dc-content.dc-lesson[data-dc-topbar="hide"] .dc-topbar-extra { display: none; }
-.dc-content.dc-lesson[data-dc-topbar="hide"] .dc-topbar-show { display: inline-flex; }
 
-/* 좁은 화면(휴대폰, 세로 태블릿): 학교급 묶음은 제목 아래로 */
+/* 좁은 칸(휴대폰, 세로 태블릿, 분할뷰 절반): 여백을 줄인다 */
 @media (max-width: 743px) {
-  .dc-content .dc-topbar { flex-wrap: wrap; row-gap: var(--sp-1); padding-top: var(--sp-3); padding-bottom: var(--sp-3); }
-  .dc-content .dc-topbar-title { flex-basis: calc(100% - var(--gear) - var(--sp-6)); font-size: calc(var(--fs-title) * 1.15); }
-  .dc-content .dc-levels { order: 3; flex-basis: 100%; align-items: flex-start; }
-  .dc-content .dc-level { white-space: normal; flex-wrap: wrap; }
   .dc-content.dc-lesson { --stage-pad: var(--sp-4); --card-pad: var(--sp-5); }
 }
 
-/* 낮은 가로 화면(두클래스 최소 1024 x 576, 기준 1280 x 720): 여백과 글자를 한 단계 줄여 잘리지 않게 */
+/* 낮은 칸(뷰어 머리 띠와 도구 막대를 뺀 높이가 760 이하. 1280 x 720 노트북, 태블릿 가로): 여백과 글자를 한 단계 줄여 잘리지 않게 */
 @media (min-width: 744px) and (max-height: 760px) {
   .dc-content.dc-lesson:not([data-board="on"]) {
-    --stage-gap: var(--sp-3); --stage-pad: var(--sp-4); --card-pad: var(--sp-4); --topbar-h: 3.5rem;
+    --stage-gap: var(--sp-3); --stage-pad: var(--sp-4); --card-pad: var(--sp-4);
   }
-  .dc-content.dc-lesson:not([data-board="on"]) .dc-topbar-title { font-size: var(--fs-title); }
   .dc-content.dc-lesson:not([data-board="on"]) .dc-question { font-size: var(--fs-title-s); }
   .dc-content.dc-lesson:not([data-board="on"]) .dc-option { min-height: var(--btn-h-s); }
 }
@@ -981,10 +907,18 @@
 .dc-content.dc-lesson[data-dc-panel="left"] .dc-stage > .dc-panel { order: -1; }
 .dc-content.dc-lesson[data-dc-panel="left"] .dc-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 .dc-content.dc-lesson[data-dc-panel="left"] .dc-stage[data-dc-layout="compare"] { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1fr); }
+/* 좁은 칸, 세로 칸(분할뷰 절반 포함): 카드를 한 줄로 쌓고 칸 안에서 아래로 넘겨 본다 */
 @media (max-width: 1023px), (orientation: portrait) {
   .dc-content .dc-stage, .dc-content .dc-stage[data-dc-layout="compare"],
-  .dc-content.dc-lesson[data-dc-panel="left"] .dc-stage { grid-template-columns: minmax(0, 1fr); }
-  .dc-content.dc-lesson { height: auto; min-height: 100dvh; }
+  .dc-content.dc-lesson[data-dc-panel="left"] .dc-stage,
+  .dc-content.dc-lesson[data-dc-panel="left"] .dc-stage[data-dc-layout="compare"] { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; align-content: start; }
+  /* 쌓이면 카드가 칸 높이에 맞춰 눌리지 않고 제 높이를 가진다(칸 안에서 아래로 넘겨 본다) */
+  .dc-content .dc-stage > *, .dc-content .dc-stage .dc-side > * { min-height: auto; flex-shrink: 0; }
+  /* 쌓이면 카드 높이가 내용만큼이라 그림 칸 높이가 정해지지 않는다. 그림이 제 비율대로 폭을 채우게 한다 */
+  .dc-content .dc-stage .dc-media-box { flex: none; display: block; }
+  .dc-content .dc-stage .dc-media-box > svg, .dc-content .dc-stage .dc-media-box > canvas {
+    display: block; width: 100%; height: auto; max-height: 70vh; aspect-ratio: var(--ratio, 4 / 3); margin: 0 auto;
+  }
 }
 .dc-content .dc-card {
   min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: var(--sp-4);
@@ -997,6 +931,10 @@
 /* ---- 자료: 원래 비율을 지킨다. 카드에 맞춰 늘이지 않는다 ---- */
 .dc-content .dc-media { width: 100%; max-height: 100%; aspect-ratio: var(--ratio, 4 / 3); object-fit: contain; align-self: center; }
 .dc-content .dc-media-box { flex: 1 1 auto; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: start center; }   /* 남는 자리는 위쪽 정렬로 비워 둔다 */
+/* 탭으로 숨긴 자료 칸(hidden)은 위 display 값보다 앞서 숨긴다 */
+.dc-content .dc-media-box[hidden], .dc-content .dc-stage .dc-media-box[hidden] { display: none; }
+/* 카드 안의 표는 남은 높이만큼 차지하고, 넘치면 표 칸 안에서 넘겨 본다(카드 밖으로 잘리지 않게) */
+.dc-content .dc-card > .dc-table-wrap { flex: 1 1 auto; min-height: 0; overflow: auto; }
 
 /* ---- 읽는 정보: 면 없이 가는 선만 ---- */
 .dc-content .dc-nums { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); padding: var(--sp-3) 0; }
@@ -1012,7 +950,7 @@
 .dc-content .dc-stat--locked .dc-lock { display: flex; align-items: center; gap: 0.4em; font-size: var(--fs-small); color: var(--text-muted); }
 .dc-content .dc-stat--locked .dc-lock svg { width: 1.1em; height: 1.1em; }
 
-/* ---- 누르는 것: 흰 면 + 테두리. 고르면 초록. 읽는 것과 모양이 달라야 한다 ---- */
+/* ---- 누르는 것: 흰 면 + 테두리. 고르면 녹색. 읽는 것과 모양이 달라야 한다 ---- */
 .dc-content .dc-options { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
 .dc-content .dc-option {
   display: flex; align-items: center; gap: 0.55em; width: 100%; min-height: var(--btn-h); padding: 0 0.8em;
@@ -1026,17 +964,27 @@
   flex: none; display: grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%;
   font-size: 0.8em; font-weight: 700; color: var(--text-muted); box-shadow: inset 0 0 0 2px var(--line-press);
 }
-.dc-content .dc-option[aria-pressed="true"], .dc-content .dc-option[aria-checked="true"] { background: var(--accent-weak); box-shadow: inset 0 0 0 3px var(--accent); font-weight: 800; }
+.dc-content .dc-option[aria-pressed="true"], .dc-content .dc-option[aria-checked="true"] { background: color-mix(in oklch, var(--accent) 14%, var(--surface)); box-shadow: inset 0 0 0 3px var(--accent); font-weight: 800; }
 .dc-content .dc-option[aria-pressed="true"] .dc-option-no, .dc-content .dc-option[aria-checked="true"] .dc-option-no { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 .dc-content .dc-option.is-right { background: var(--positive-weak); box-shadow: inset 0 0 0 3px var(--positive); }
 .dc-content .dc-option.is-right .dc-option-no { background: var(--positive); color: var(--surface); box-shadow: none; }
 .dc-content .dc-option.is-wrong { background: var(--critical-weak); box-shadow: inset 0 0 0 3px var(--critical); }
 .dc-content .dc-option.is-wrong .dc-option-no { background: var(--critical); color: var(--surface); box-shadow: none; }
+/* 채점 뒤 맞음, 틀림은 색만이 아니라 표시로도 알린다(녹색 주색, 정답 초록, 색약 학생). 선지 오른쪽 끝에 ✓, ✕ */
+.dc-content .dc-option.is-right::after, .dc-content .dc-option.is-wrong::after { content: ""; flex: none; margin-left: auto; }
+.dc-content .dc-option.is-right::after {   /* ✓: 꺾인 선 (외부 주소, 그림 파일 없이 CSS로) */
+  width: 0.42em; height: 0.82em; margin-right: 0.3em; transform: translateY(-0.12em) rotate(45deg);
+  border-right: 0.2em solid var(--positive); border-bottom: 0.2em solid var(--positive);
+}
+.dc-content .dc-option.is-wrong::after {   /* ✕: 엇갈린 두 선 */
+  width: 0.85em; height: 0.85em; margin-right: 0.15em;
+  background: linear-gradient(45deg, transparent 41%, var(--critical) 41% 59%, transparent 59%), linear-gradient(-45deg, transparent 41%, var(--critical) 41% 59%, transparent 59%);
+}
 /* 눌러서 자세히 볼 수 있는 그림(인물, 지도 칸)에도 같은 테두리와 마우스 올림을 준다 */
 .dc-content .dc-pressable-figure { border-radius: var(--r-control); box-shadow: inset 0 0 0 2px var(--line-press); cursor: pointer; }
 .dc-content .dc-pressable-figure:hover { box-shadow: inset 0 0 0 2px var(--accent); }
 
-/* 주요 버튼은 늘 초록: 누르기 전에는 옅은 초록(회색으로 바꾸지 않는다) */
+/* 주요 버튼은 늘 녹색: 누르기 전에는 옅은 녹색(회색으로 바꾸지 않는다) */
 .dc-content .dc-btn--primary:disabled, .dc-content .dc-btn--primary[aria-disabled="true"] {
   background-color: color-mix(in oklch, var(--accent) 40%, var(--surface)); color: var(--surface);
 }
@@ -1088,7 +1036,7 @@
 .dc-content .dc-step2:hover { box-shadow: inset 0 0 0 2px var(--accent); }
 .dc-content .dc-step2[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--accent); color: var(--accent-text); font-weight: 800; }
 
-/* ---- 진행 단계 표시: 번호 동그라미 + 잇는 선. 지금 단계는 초록 채움 ---- */
+/* ---- 진행 단계 표시: 번호 동그라미 + 잇는 선. 지금 단계는 녹색 채움 ---- */
 .dc-content .dc-progress { display: flex; align-items: center; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-muted); font-weight: 600; }
 .dc-content .dc-progress li { display: flex; align-items: center; gap: 0.5em; }
 .dc-content .dc-progress li + li::before { content: ""; width: 2.5em; height: 2px; margin-right: var(--sp-1); background: var(--line-strong); }
@@ -1097,60 +1045,7 @@
 .dc-content .dc-progress li[aria-current="step"] > span:first-child { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 .dc-content .dc-progress li.is-done > span:first-child { background: var(--accent-weak); color: var(--accent-text); box-shadow: none; }
 
-/* ---- 열림 화면: 작은 로고가 열린 뒤 큰 제목. 로고 속 글자는 제목보다 작다(--logo-w) ---- */
-.dc-content .dc-intro {
-  position: absolute; inset: 0; z-index: 90; display: grid; place-items: center; padding: var(--stage-pad);
-  background: var(--bg); transition: opacity var(--dur-slow) var(--ease);
-}
-.dc-content .dc-intro.is-done { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow); }
-.dc-content .dc-intro-in { display: flex; flex-direction: column; align-items: center; gap: var(--sp-6); text-align: center; }
-.dc-content .dc-intro-title { margin: 0; font-size: calc(var(--fs-title-l) * 1.15); font-weight: 800; letter-spacing: -0.045em; line-height: 1.2; color: var(--text-strong); opacity: 0; }
-.dc-content .dc-intro .dc-levels { align-items: center; opacity: 0; }
-.dc-content .dc-intro.is-playing .dc-intro-title, .dc-content .dc-intro.is-playing .dc-levels { animation: dc-rise 0.6s cubic-bezier(0.2, 0, 0, 1) 0.9s both; }
-@keyframes dc-rise { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .dc-content .dc-intro.is-playing .dc-intro-title, .dc-content .dc-intro.is-playing .dc-levels { animation: dc-logo-fade 0.4s linear both; }
-}
-/* 열림 화면이 끝나기 전에는 처음부터 뜨는 대화상자를 보이지 않게 한다 (lesson-shell.html JS가 연다) */
-
-.dc-content .dc-logo { display: block; width: var(--logo-w); max-width: 100%; height: auto; overflow: visible; }   /* 시작 화면: 제목보다 작게 */
-.dc-content .dc-logo--bar { width: var(--logo-w-bar); }   /* 머리 띠 */
-.dc-content .dc-logo .dc-logo-d,
-.dc-content .dc-logo .dc-logo-word { fill: var(--logo-ink); }
-.dc-content .dc-logo .dc-logo-o { fill: var(--donga-red); }
-
-/* 붙은 자리: ㄷ의 열린 오른쪽과 ㅇ의 곧은 왼쪽이 맞닿아 가운데에서 D 하나가 된다 */
-.dc-content .dc-logo.is-open .dc-logo-d { animation: dc-logo-d 1.5s cubic-bezier(0.2, 0, 0, 1) both; }
-.dc-content .dc-logo.is-open .dc-logo-o { animation: dc-logo-o 1.5s cubic-bezier(0.2, 0, 0, 1) both; }
-.dc-content .dc-logo.is-open .dc-logo-word { animation: dc-logo-word 1.5s cubic-bezier(0.2, 0, 0, 1) both; }
-
-@keyframes dc-logo-d {
-  0%   { transform: translate(183.5px, -41.25px); opacity: 0; }
-  15%  { transform: translate(183.5px, -41.25px); opacity: 1; }
-  35%  { transform: translate(183.5px, -41.25px); }
-  80%, 100% { transform: translate(0, 0); opacity: 1; }
-}
-@keyframes dc-logo-o {
-  0%   { transform: translate(-183.5px, 41.25px); opacity: 0; }
-  15%  { transform: translate(-183.5px, 41.25px); opacity: 1; }
-  35%  { transform: translate(-183.5px, 41.25px); }
-  80%, 100% { transform: translate(0, 0); opacity: 1; }
-}
-@keyframes dc-logo-word {
-  /* 글자는 ㄷ의 오른쪽 끝과 ㅇ의 왼쪽 끝 사이만 보인다: 둘과 같은 시간, 같은 곡선으로 틈을 따라 열려 하얀 빈칸이 생기지 않는다.
-     아래쪽도 내려가는 ㄷ의 밑변을 따라가서 붙은 D 밖으로 글자가 삐져나오지 않는다 */
-  0%, 35% { clip-path: inset(-10px 116.87px 30.65px 159.22px); }
-  80%, 100% { clip-path: inset(-10px -66.63px -10.6px -24.28px); }
-}
-/* 움직임 줄이기: 벌어지는 움직임 없이 제자리에서 잠깐 나타나기만 한다 */
-@keyframes dc-logo-fade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .dc-content .dc-logo.is-open .dc-logo-d,
-  .dc-content .dc-logo.is-open .dc-logo-o,
-  .dc-content .dc-logo.is-open .dc-logo-word { animation: dc-logo-fade 0.4s linear both; }
-}
-
-/* (3) 이 콘텐츠만의 규칙 */
+/* (2) 이 콘텐츠만의 규칙 */
 .dc-content .dc-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--stage-gap); }
 .dc-content .dc-panel { flex: 1 1 auto; }
 .dc-content .dc-src { margin: 0; color: var(--text-muted); }
@@ -1166,24 +1061,7 @@
 </style>
 </head>
 <body style="margin:0">
-<div class="dc-content dc-lesson" id="app" data-board="off" data-dc-panel="right" data-dc-topbar="show">
-
-  <header class="dc-topbar">
-    <h1 class="dc-topbar-title">세계의 기후 그래프 읽기</h1>
-    <div class="dc-levels">
-      <p class="dc-level"><b>중학교</b><span>사회 ①</span><span>Ⅱ. 우리와 다른 기후, 다른 생활</span></p>
-    </div>
-    <button type="button" class="dc-btn dc-btn--line dc-btn--s dc-topbar-show">제목 보기</button>
-    <button type="button" class="dc-gear" aria-label="화면 설정" aria-expanded="false" aria-controls="dc-sheet">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </button>
-    <div class="dc-sheet" id="dc-sheet" role="dialog" aria-label="화면 설정" hidden>
-      <div><p>화면 크기</p><div class="dc-seg" data-dc-key="data-board"><button type="button" data-value="on">전자칠판</button><button type="button" data-value="off">태블릿</button></div></div>
-      <div><p>밝기</p><div class="dc-seg" data-dc-key="data-theme"><button type="button" data-value="light">밝게</button><button type="button" data-value="dark">어둡게</button></div></div>
-      <div data-dc-needs-panel><p>패널 위치</p><div class="dc-seg" data-dc-key="data-dc-panel"><button type="button" data-value="left">왼쪽</button><button type="button" data-value="right">오른쪽</button></div></div>
-      <div><p>상단바</p><div class="dc-seg" data-dc-key="data-dc-topbar"><button type="button" data-value="show">보이기</button><button type="button" data-value="hide">숨기기</button></div></div>
-    </div>
-  </header>
+<div class="dc-content dc-lesson" id="dc-app" data-theme="light" data-board="auto" data-dc-panel="right">
 
   <main class="dc-stage">
     <section class="dc-card" data-dc-chart="seoul" aria-labelledby="c-title">
@@ -1222,84 +1100,60 @@
     </div>
   </main>
 
-  <div class="dc-intro" aria-hidden="true">
-    <div class="dc-intro-in">
-      <svg class="dc-logo" viewBox="42 38 475.5 220" role="img" aria-label="동아출판"><g class="dc-logo-word"><path fill-rule="evenodd" d="M303.34 169.25 303.93 168.50 303.61 166.75 300.61 162.75 299.75 160.68 298.70 159.75 297.88 158.00 296.71 156.75 295.75 154.62 292.73 150.50 291.75 148.34 290.58 147.25 289.79 145.00 290.11 144.25 291.25 143.72 299.50 143.70 301.74 143.25 302.08 142.25 302.08 135.50 301.57 134.25 289.00 133.89 288.31 133.25 288.11 132.50 288.04 125.25 287.66 124.25 285.50 123.81 279.75 123.78 277.50 124.01 276.80 124.75 276.64 132.50 276.00 133.77 275.00 134.03 265.50 134.00 263.13 134.50 262.81 135.50 262.79 142.00 263.21 143.25 265.50 143.71 273.50 143.72 274.64 144.25 274.96 145.00 274.17 147.25 273.00 148.34 272.02 150.50 269.00 154.62 268.04 156.75 266.88 158.00 266.05 159.75 265.00 160.68 264.14 162.75 261.14 166.75 260.80 168.00 261.01 169.00 262.00 169.30 271.50 169.17 273.75 166.15 274.56 164.25 275.75 163.09 276.59 161.00 277.78 159.75 278.50 157.96 279.75 156.51 280.81 154.00 281.50 153.56 283.25 153.30 284.14 154.00 284.78 155.75 286.16 157.50 286.99 159.50 288.25 160.88 289.00 162.89 290.10 164.00 290.85 165.75 292.04 167.00 293.25 169.16 303.34 169.25ZM165.31 187.75 165.92 186.50 165.94 179.75 165.49 178.50 164.75 178.24 149.50 178.19 148.50 177.83 148.00 176.91 147.99 171.00 148.26 170.00 149.00 169.17 158.75 168.99 161.00 168.35 161.62 166.50 161.64 162.00 161.50 160.68 161.00 159.82 158.75 159.20 135.50 159.22 134.25 158.48 133.71 156.50 133.70 143.75 134.25 142.02 135.75 141.58 160.75 141.38 161.38 141.00 161.64 140.25 161.63 133.50 161.30 132.50 158.50 131.82 125.75 131.79 123.00 132.39 122.57 134.00 122.75 167.53 123.25 168.48 124.00 168.82 135.42 169.25 136.44 171.00 136.47 176.50 135.99 177.75 134.75 178.22 119.00 178.34 118.39 179.00 118.28 179.75 118.29 186.50 118.62 187.50 119.75 187.94 165.31 187.75ZM239.35 187.25 239.95 186.50 240.22 184.50 240.39 158.25 241.25 157.06 243.25 156.61 253.00 156.68 253.50 156.41 254.11 154.50 254.05 148.00 253.75 146.83 253.00 146.38 243.75 146.44 241.00 145.99 240.22 144.50 240.23 133.75 239.87 132.25 239.00 131.79 231.50 131.79 230.44 132.50 230.14 133.75 230.24 185.50 230.75 186.89 231.50 187.34 239.35 187.25ZM200.31 172.25 207.00 171.32 211.00 169.12 213.51 167.00 217.77 160.50 218.95 152.50 218.69 149.00 217.83 144.25 216.63 142.50 215.73 140.25 211.86 136.25 209.50 134.54 203.50 132.28 198.75 132.01 194.00 132.38 188.50 134.38 182.79 139.00 180.80 142.25 178.71 148.00 178.44 152.75 178.74 156.50 181.00 162.76 183.00 165.63 187.00 169.45 192.25 171.67 198.50 172.38 200.31 172.25ZM379.84 175.50 380.44 174.25 380.46 161.50 380.75 160.40 382.25 159.77 393.84 159.50 394.37 158.25 394.30 151.00 393.86 150.25 393.25 150.03 383.25 150.04 381.09 149.75 380.48 148.50 380.48 137.75 380.07 136.25 379.00 135.80 371.50 135.89 370.75 136.30 370.21 137.50 370.29 174.50 370.72 175.25 371.50 175.62 379.84 175.50ZM357.40 173.25 357.96 172.75 358.28 171.50 358.29 165.00 357.50 164.04 354.25 163.66 353.14 162.50 352.82 160.50 352.82 149.25 353.20 147.75 354.00 146.79 355.25 146.16 357.50 146.05 358.18 145.25 358.35 139.25 357.75 137.62 357.00 137.33 320.00 137.34 319.25 137.59 318.66 139.25 318.89 145.50 319.50 146.08 321.50 146.12 322.27 146.50 323.40 148.00 323.76 149.25 323.60 161.75 322.50 163.64 319.50 164.03 318.77 164.75 318.66 170.75 319.25 173.10 357.40 173.25ZM199.75 162.52 195.25 162.16 193.00 161.32 190.47 159.00 188.65 155.25 188.30 153.75 188.49 150.00 190.50 145.82 192.71 143.75 197.25 142.02 199.50 141.91 201.50 142.26 205.75 144.36 208.10 147.25 209.03 152.25 208.11 157.50 206.29 159.75 203.75 161.81 199.75 162.52ZM341.25 164.03 335.50 164.01 334.75 163.72 334.20 163.00 334.01 149.00 334.38 147.25 335.25 146.19 341.25 146.09 342.00 146.39 342.58 147.25 342.96 149.25 342.90 162.25 342.47 163.50 341.25 164.03ZM301.86 231.25 303.01 229.50 303.16 225.75 302.65 223.75 301.75 222.86 275.50 222.77 274.34 221.75 274.18 219.00 274.59 217.00 275.50 216.24 299.50 216.28 301.25 216.10 301.75 215.74 302.08 213.75 302.08 195.75 301.82 194.50 301.00 193.91 289.24 193.75 288.61 193.00 288.32 191.75 288.25 187.25 288.75 186.12 289.75 185.78 305.75 185.58 306.20 184.50 306.22 178.00 305.76 176.25 305.00 175.99 259.75 175.99 259.00 176.24 258.53 177.75 258.55 184.50 259.00 185.58 275.25 185.75 276.44 186.25 276.93 187.25 276.84 191.75 276.47 193.00 275.75 193.74 265.50 193.86 263.25 194.41 262.79 195.75 262.85 200.00 263.25 201.26 265.75 201.80 289.00 201.75 290.25 202.21 290.71 203.25 290.60 207.25 289.50 208.25 265.50 208.26 263.12 208.75 262.78 209.75 262.81 228.50 263.29 230.50 263.91 231.00 265.75 231.47 301.86 231.25ZM379.76 211.25 380.74 209.00 380.82 203.75 380.52 202.75 379.75 202.11 355.75 202.02 353.25 201.35 352.53 198.75 352.41 181.00 351.75 180.33 351.00 180.18 343.75 180.21 342.75 180.70 342.44 181.75 342.47 208.50 342.76 210.50 343.25 211.24 379.76 211.25ZM142.56 235.25 150.52 233.50 153.75 231.66 157.50 227.99 158.44 226.25 159.60 225.00 161.50 219.57 161.91 213.25 161.55 210.00 159.64 204.75 157.34 201.25 155.10 199.00 151.00 196.41 148.12 195.75 145.50 194.66 141.25 194.32 137.00 194.73 131.25 196.64 128.50 198.49 126.62 200.25 124.75 202.28 122.52 206.00 121.18 211.75 120.74 215.25 121.20 218.50 122.68 223.75 124.90 227.50 128.72 231.50 133.00 233.82 140.50 235.40 142.56 235.25ZM142.75 224.77 140.75 224.91 137.00 224.26 135.84 223.75 132.20 220.00 130.86 215.25 131.09 213.25 132.50 208.86 134.93 206.25 138.00 204.69 140.00 204.18 144.50 204.55 147.97 206.25 150.10 208.50 151.57 211.50 151.98 213.25 151.88 217.00 149.75 221.64 146.75 223.92 142.75 224.77Z"/></g>
-  <g class="dc-logo-d"><path d="M42 132H94V163H72V215H94V246H42Z"/></g>
-  <g class="dc-logo-o"><path d="M461 50A56.5 56.5 0 0 1 461 163V134.5A28 28 0 0 0 461 78.5Z"/></g></svg>
-      <p class="dc-intro-title"></p>
-      <!-- 학교급 묶음은 JS가 상단바에서 복사한다 -->
-    </div>
-  </div>
 </div>
 
 <script>
 /* 수업 화면 틀 JS: 고치지 않고 그대로 쓴다. 콘텐츠 JS는 이 아래 따로 쓴다.
    콘텐츠가 들을 수 있는 신호(root에서):
-     'dc:layout'     화면 크기, 밝기, 패널, 상단바가 바뀌었을 때 (그래프를 다시 그린다)
-     'dc:intro-done' 로고 열림이 끝났을 때 (처음부터 뜨는 대화상자는 이때 연다) */
+     'dc:layout'  칸 크기가 바뀌어 전자칠판, 태블릿 크기가 바뀌었을 때 (그래프를 다시 그린다) */
 (function () {
-  var root = document.getElementById('app');
-  var topbar = root.querySelector('.dc-topbar');
-  var gear = root.querySelector('.dc-gear');
-  var sheet = root.querySelector('.dc-sheet');
-  var intro = root.querySelector('.dc-intro');
+  var root = document.getElementById('dc-app');
+  var auto = root.getAttribute('data-board') === 'auto';
+  /* 기존 px 고정 콘텐츠만: data-dc-fit="1280x596" 또는 "1280x596/640" (references/retrofit.md 7번).
+     원본 기준 칸 크기 / 좁은 배치 기준 폭. 없으면 이 부분은 아무 일도 하지 않는다 */
+  var fit = (root.getAttribute('data-dc-fit') || '').match(/(\d+)\s*x\s*(\d+)(?:\s*\/\s*(\d+))?/);
 
-  /* 처음 값: 큰 화면(1600 x 900 이상)이면 전자칠판, 밝기는 기기 설정. 고른 값은 저장하지 않는다 */
-  if (!root.hasAttribute('data-theme')) root.setAttribute('data-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  if (matchMedia('(min-width: 1600px) and (min-height: 900px)').matches) root.setAttribute('data-board', 'on');
-  /* 옆 패널이 없는 화면이면 "패널 위치"를 빼 둔다 */
-  if (!root.querySelector('.dc-stage > .dc-side, .dc-stage > .dc-panel')) {
-    var row = sheet.querySelector('[data-dc-needs-panel]'); if (row) row.remove();
+  /* 전자칠판 크기: 뷰어가 준 칸이 넓고 높으면(가로 900 이상, 세로 850 이상, 가로가 더 김) 켠다.
+     전자칠판과 교사용 큰 화면은 켜지고, 노트북, 학생 태블릿, 세로 화면은 꺼진다. 분할뷰 절반도 칸 크기로 정한다 */
+  function board() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    if (!auto) {   /* 칠판 여부를 고정한 콘텐츠도 칸 크기가 바뀌면 알린다 */
+      if (root.__dcSize !== w + 'x' + h) { root.__dcSize = w + 'x' + h; root.dispatchEvent(new CustomEvent('dc:layout')); }
+      return;
+    }
+    var big = w >= 900 && h >= 850 && w >= h;
+    var on = big ? 'on' : 'off', s = 1;
+    if (fit) {
+      /* 글자 크기를 토큰으로 바꿀 수 없는 콘텐츠: 칠판 글자 토큰 대신 화면 전체를 고르게 키운다.
+         data-board="fit"이 되어 토큰의 칠판 글자(vh)는 켜지지 않는다(두 번 커지지 않게) */
+      var narrow = 'off';
+      on = big ? 'fit' : 'off';
+      if (big) {
+        var bw = +fit[1], bh = +fit[2], nw = +fit[3] || 0;
+        s = Math.min(w / bw, h / bh);
+        /* 분할뷰 칠판 칸(960 x 956)처럼 높이는 칠판인데 폭이 좁으면: 좁은 배치로 바꾸고 폭에 맞춰 키운다 */
+        if (nw && s < 1.2) { narrow = 'on'; s = w / nw; }
+        s = Math.round(Math.max(1, Math.min(s, 1.6)) * 1000) / 1000;
+      }
+      root.style.setProperty('--dc-fit', String(s));
+      root.setAttribute('data-dc-narrow', narrow);
+    }
+    var size = w + 'x' + h;
+    if (root.getAttribute('data-board') !== on || root.__dcFit !== s || root.__dcSize !== size) {
+      root.__dcFit = s; root.__dcSize = size;
+      root.setAttribute('data-board', on);
+      root.dispatchEvent(new CustomEvent('dc:layout'));   /* 칠판 여부가 같아도 칸 크기가 바뀌면 보낸다(분할뷰 켜고 끄기) */
+    }
   }
-
-  function sync() {
-    sheet.querySelectorAll('.dc-seg').forEach(function (g) {
-      var v = root.getAttribute(g.getAttribute('data-dc-key'));
-      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === v)); });
-    });
-  }
-  function changed() { sync(); root.dispatchEvent(new CustomEvent('dc:layout')); }
-  function closeSheet(back) { if (sheet.hidden) return; sheet.hidden = true; gear.setAttribute('aria-expanded', 'false'); if (back) gear.focus(); }
-  sync();
-
-  gear.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var open = sheet.hidden; sheet.hidden = !open; gear.setAttribute('aria-expanded', String(open));
-    if (open) { var first = sheet.querySelector('button[aria-pressed="true"]'); if (first) first.focus(); }
-  });
-  sheet.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var b = e.target.closest('button[data-value]'); if (!b) return;
-    root.setAttribute(b.parentElement.getAttribute('data-dc-key'), b.getAttribute('data-value'));
-    changed();
-  });
-  root.addEventListener('click', function (e) { if (!sheet.contains(e.target) && e.target !== gear) closeSheet(false); });
-  root.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(true); });
-  root.querySelector('.dc-topbar-show').addEventListener('click', function () { root.setAttribute('data-dc-topbar', 'show'); changed(); });
-
-  /* 로고 열림: 제목과 학교급을 상단바에서 복사하고, 무거운 자료(3D, 그림)까지 다 불러온 뒤 시작한다 */
-  intro.querySelector('.dc-intro-title').textContent = topbar.querySelector('.dc-topbar-title').textContent;
-  intro.querySelector('.dc-intro-in').appendChild(topbar.querySelector('.dc-levels').cloneNode(true));
-  var logo = intro.querySelector('.dc-logo');
-  var started = false;
-  function play() {
-    if (started) return; started = true;
-    logo.classList.add('is-open'); intro.classList.add('is-playing');
-    setTimeout(function () {
-      intro.classList.add('is-done');
-      root.dispatchEvent(new CustomEvent('dc:intro-done'));
-      root.querySelectorAll('dialog[data-dc-open-after-intro]').forEach(function (d) { if (!d.open) d.showModal(); });
-    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 2800);
-  }
-  if (document.readyState === 'complete') play(); else window.addEventListener('load', play);
-  setTimeout(play, 8000);   /* 불러오기가 늦어도 8초 뒤에는 연다 */
+  board();
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(board, 120); });
 })();
 </script>
 <script>
 /* 콘텐츠 JS: DOM은 root 안에서만, createElement(NS) + textContent + addEventListener 로만 만든다 */
 (function () {
-  var root = document.getElementById('app');
+  var root = document.getElementById('dc-app');
   var DATA = { rain: [21, 25, 47, 65, 105, 133, 394, 348, 169, 52, 53, 22], temp: [-2, 0, 6, 12, 18, 22, 25, 26, 21, 15, 7, 0] };
   var Q = { choices: ['1월', '4월', '7월', '10월'], answer: 2,
     hint: '막대가 가장 높이 솟은 달을 찾아 보세요.',

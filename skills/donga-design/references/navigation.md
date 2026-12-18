@@ -23,7 +23,7 @@
 [뒤로 또는 화면 이름]                     [아이콘] [아이콘 또는 햄버거]
 ```
 - 높이 `--header-h`(56px), `position: sticky; top: 0`, `z-index: var(--z-sticky)`. 바탕은 `--bg`. 빨강이나 주색 바탕 머리 띠는 쓰지 않는다.
-- 수업 콘텐츠의 로고는 열림 화면에 한 번만 나온다(`brand.md` 5번, `lesson.md` 4번). 머리 막대에는 다시 넣지 않는다. 수업 콘텐츠가 아닌 독립 도구는 머리 막대 왼쪽에 작은 로고를 둘 수 있다.
+- 수업 콘텐츠(두클래스 수업 뷰어)에는 머리 막대, 아래 탭 막대, 로고를 넣지 않는다(`lesson.md` 1번). 뷰어의 머리 띠와 도구 막대가 맡는다. 수업 콘텐츠가 아닌 독립 도구만 머리 막대 왼쪽에 작은 로고를 둘 수 있다.
 - 오른쪽 아이콘 버튼은 2개까지. 24px 선 아이콘, 누르는 영역 `--touch`, `aria-label` 필수.
 
 ## 3. 아래 탭 막대
@@ -52,7 +52,7 @@
 모든 선택자는 `.dc-content`로 시작하고, 요소는 HTML에 써 두거나 `createElement`로 만든다. `onclick` 속성, `innerHTML`, `document` 전체에 거는 이벤트를 쓰지 않는다(바깥 누르기는 래퍼에서 받는다).
 
 ```html
-<div class="dc-content" id="app">
+<div class="dc-content" id="dc-app">
   <div class="dc-shell has-tabbar">
     <header class="dc-header">
       <span class="dc-header-title">기후 탐구</span>
@@ -134,7 +134,7 @@
 
 ```js
 (function () {
-  var root = document.getElementById('app');
+  var root = document.getElementById('dc-app');
   var btn = root.querySelector('[aria-controls="dc-menu"]');
   var menu = root.querySelector('#dc-menu');
   function items() { return Array.prototype.slice.call(menu.querySelectorAll('.dc-menu-item')); }
