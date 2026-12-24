@@ -2,7 +2,7 @@
   "name": "donga-design",
   "version": "3.0.0",
   "description": "동아출판 사회과 수업 콘텐츠 디자인 스킬 v3. 두클래스 수업 뷰어(머리 띠, 도구 막대, 분할뷰)에 맞춰 상단바, 바닥글, 설정 버튼, 로고 열림 없이 뷰어 칸을 카드로 채우는 수업 화면 틀, 역할별 색(녹색 주요, 파랑 보조, 와인 강조)과 뷰어 회색 바탕, 칸 크기로 정하는 전자칠판/태블릿, 두클래스 구조와 보안 규칙, 사회과 내용 규칙을 담았다.",
-  "author": { "name": "양정고등학교 지리교사 김용현", "email": "bgnlkim@gmail.com" },
+  "author": { "name": "Yonghyun Kim", "email": "yhk1m@muse.ai" },
   "homepage": "https://github.com/yhk1m/donga-design",
   "repository": "https://github.com/yhk1m/donga-design",
   "license": "MIT",

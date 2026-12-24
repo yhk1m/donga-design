@@ -220,7 +220,7 @@ docs/
 
 ## 만든 사람
 
-양정고등학교 지리교사 김용현  
-문의: bgnlkim@gmail.com
+© 2026 Yonghyun Kim  
+문의: yhk1m@muse.ai
 
 함께 만든 사람: sungsil lee ([sungsillee](https://github.com/sungsillee)), v2 수업 화면 틀, 역할별 세 색, 라이브러리 승인 목록, douclass-submit, v3 수업 뷰어 맞춤, v3.1 홈 화면

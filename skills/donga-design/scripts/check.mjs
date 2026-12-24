@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// © 2026 양정고등학교 지리교사 김용현 (bgnlkim@gmail.com)
+// © 2026 Yonghyun Kim (yhk1m@muse.ai)
 // 동아 디자인 화면 점검 (.dc-content 래퍼 다크 모드 포함)
 // 쓰는 법: node check.mjs <화면.html> [--widths 390,820,1180 | --widths 1280x596,640x596] [--json]
 //          수업 콘텐츠(.dc-lesson)는 두클래스 수업 뷰어의 콘텐츠 칸 크기에서, 밝은 화면만 본다.

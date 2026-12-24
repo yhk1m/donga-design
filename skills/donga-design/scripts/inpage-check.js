@@ -1,4 +1,4 @@
-// © 2026 양정고등학교 지리교사 김용현 (bgnlkim@gmail.com)
+// © 2026 Yonghyun Kim (yhk1m@muse.ai)
 // 동아 디자인 화면 점검 (브라우저 안에서 실행)
 // check.mjs가 이 파일을 점검용 페이지에 넣는다. 직접 고칠 일은 거의 없다.
 (function () {
